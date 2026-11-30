@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/card";
 import { DataTable } from "@/components/ui/data-table";
 import { EmptyState } from "@/components/ui/feedback";
 import { PAYMENT_METHOD } from "@/lib/labels";
+import { Badge } from "@/components/ui/badge";
 import { createClient } from "@/lib/supabase/server";
 import { formatCurrency, formatDate } from "@/lib/utils";
 
@@ -16,7 +17,7 @@ export default async function PaymentsPage() {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("payments")
-    .select("id, invoice_id, amount, method, reference, paid_at")
+    .select("id, invoice_id, amount, method, reference, paid_at, status")
     .order("paid_at", { ascending: false })
     .limit(200);
   const rows = data ?? [];
@@ -28,7 +29,7 @@ export default async function PaymentsPage() {
 
   return (
     <>
-      <PageHeader title="Paiements" description="Encaissements enregistrés sur les factures." />
+      <PageHeader title="Paiements" description="Encaissements enregistrés sur les factures. Un paiement n'est jamais supprimé : il est annulé avec un motif." />
       <Card>
         {error ? <QueryError what="les paiements" /> : (
           <DataTable
@@ -39,6 +40,7 @@ export default async function PaymentsPage() {
               { key: "inv", header: "Facture", cell: (r) => <span className="font-mono text-xs text-navy">{numbers.get(r.invoice_id) ?? "—"}</span> },
               { key: "method", header: "Moyen", cell: (r) => PAYMENT_METHOD[r.method] },
               { key: "ref", header: "Référence", cell: (r) => r.reference ?? "—" },
+              { key: "status", header: "Statut", cell: (r) => r.status === "valide" ? <Badge tone="success">Validé</Badge> : <Badge tone="danger">Annulé</Badge> },
               { key: "amount", header: "Montant", className: "text-right", cell: (r) => <span className="font-medium tabular-nums">{formatCurrency(r.amount)}</span> },
             ]}
           />

@@ -73,3 +73,66 @@ export const CLIENT_TYPE: Record<string, string> = {
   particulier: "Particulier",
   entreprise: "Entreprise",
 };
+
+export const USER_STATUS: LabelMap = {
+  actif: { label: "Actif", tone: "success" },
+  suspendu: { label: "Suspendu", tone: "warning" },
+  desactive: { label: "Désactivé", tone: "danger" },
+};
+
+export const SERVICE_TYPE: Record<string, string> = {
+  "assistance-administrative": "Assistance administrative",
+  "creation-entreprise": "Création d'entreprise",
+  "gestion-documentaire": "Gestion documentaire",
+  "dossiers-financement": "Dossiers de financement",
+  "coaching-developpement": "Coaching d'entreprise",
+  "negociation-reglement-amiable": "Négociation & amiable",
+  "mise-en-relation": "Mise en relation",
+  "suivi-administratif": "Suivi administratif",
+  autre: "Autre",
+};
+
+export const DOCUMENT_TYPE: Record<string, string> = {
+  piece_identite: "Pièce d'identité",
+  contrat: "Contrat",
+  courrier: "Courrier",
+  acte: "Acte",
+  justificatif: "Justificatif",
+  formulaire: "Formulaire",
+  rapport: "Rapport",
+  facture: "Facture",
+  autre: "Autre",
+};
+
+export const DOCUMENT_CONFIDENTIALITY: LabelMap = {
+  client: { label: "Partagé avec le client", tone: "info" },
+  equipe: { label: "Équipe du dossier", tone: "neutral" },
+  restreint: { label: "Restreint", tone: "danger" },
+};
+
+export const TASK_STATUS: LabelMap = {
+  a_faire: { label: "À faire", tone: "neutral" },
+  en_cours: { label: "En cours", tone: "gold" },
+  terminee: { label: "Terminée", tone: "success" },
+  annulee: { label: "Annulée", tone: "danger" },
+};
+
+export const EXPENSE_STATUS: LabelMap = {
+  en_attente: { label: "En attente", tone: "warning" },
+  approuvee: { label: "Approuvée", tone: "info" },
+  payee: { label: "Payée", tone: "success" },
+  rejetee: { label: "Rejetée", tone: "danger" },
+};
+
+export const EXPENSE_CATEGORY: Record<string, string> = {
+  loyer: "Loyer",
+  salaires: "Salaires",
+  fournitures: "Fournitures",
+  deplacements: "Déplacements",
+  frais_administratifs: "Frais administratifs",
+  honoraires_partenaires: "Honoraires partenaires",
+  telecommunications: "Télécommunications",
+  informatique: "Informatique",
+  communication: "Communication",
+  autre: "Autre",
+};

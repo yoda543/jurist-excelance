@@ -19,14 +19,14 @@ export const metadata: Metadata = { title: "Prospects" };
 export default async function ProspectsPage() {
   const supabase = await createClient();
   const { data, error } = await supabase
-    .from("prospects")
+    .from("leads")
     .select("id, full_name, email, phone, company_name, client_type, service_interest, message, status, created_at, request_type, preferred_date, preferred_mode")
     .order("created_at", { ascending: false })
     .limit(200);
 
   return (
     <>
-      <PageHeader title="Prospects" description="Demandes reçues via le formulaire de contact du site public." />
+      <PageHeader title="Prospects" description="Demandes reçues via le formulaire du site (accueil et administrateurs : toutes ; juristes : celles qui leur sont affectées)." />
       <Card>
         {error ? <QueryError what="les prospects" /> : (
           <DataTable

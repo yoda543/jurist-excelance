@@ -1,5 +1,5 @@
 import {
-  BarChart3, Building2, CalendarDays, CreditCard, FileSignature, FileText, FolderKanban,
+  BarChart3, Building2, CalendarDays, CreditCard, Wallet, FileSignature, FileText, FolderKanban,
   Handshake, LayoutDashboard, Receipt, Settings, UserCircle, UserPlus, Users, UsersRound,
   type LucideIcon,
 } from "lucide-react";
@@ -9,6 +9,7 @@ export type NavItem = { href: string; label: string; icon: LucideIcon; roles?: r
 export type NavSection = { title?: string; items: NavItem[] };
 
 const ADMINS = ["super_admin", "admin"] as const;
+const NOT_FINANCE = ["super_admin", "admin", "juriste", "assistant"] as const;
 
 export const clientNav: NavSection[] = [
   {
@@ -27,7 +28,7 @@ export const adminNav: NavSection[] = [
   {
     title: "Relation client",
     items: [
-      { href: "/administration/prospects", label: "Prospects", icon: UserPlus },
+      { href: "/administration/prospects", label: "Prospects", icon: UserPlus, roles: NOT_FINANCE },
       { href: "/administration/clients", label: "Clients", icon: Users },
       { href: "/administration/dossiers", label: "Dossiers", icon: FolderKanban },
       { href: "/administration/rendez-vous", label: "Rendez-vous", icon: CalendarDays },
@@ -39,6 +40,7 @@ export const adminNav: NavSection[] = [
       { href: "/administration/devis", label: "Devis", icon: FileSignature },
       { href: "/administration/factures", label: "Factures", icon: Receipt },
       { href: "/administration/paiements", label: "Paiements", icon: CreditCard },
+      { href: "/administration/depenses", label: "Dépenses", icon: Wallet },
     ],
   },
   {

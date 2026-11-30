@@ -19,12 +19,12 @@ export default async function AdminDashboard() {
   const nowIso = new Date().toISOString();
 
   const [prospects, clients, cases, appts, unpaid, recent] = await Promise.all([
-    supabase.from("prospects").select("id", { count: "exact", head: true }).eq("status", "nouveau"),
+    supabase.from("leads").select("id", { count: "exact", head: true }).eq("status", "nouveau"),
     supabase.from("clients").select("id", { count: "exact", head: true }).eq("status", "actif"),
     supabase.from("cases").select("id", { count: "exact", head: true }).in("status", ["ouvert", "en_cours", "en_attente"]),
     supabase.from("appointments").select("id", { count: "exact", head: true }).gte("scheduled_at", nowIso).in("status", ["demande", "confirme"]),
     supabase.from("invoices").select("total, amount_paid").in("status", ["emise", "partiellement_payee", "en_retard"]),
-    supabase.from("prospects").select("id, full_name, service_interest, status, created_at").order("created_at", { ascending: false }).limit(6),
+    supabase.from("leads").select("id, full_name, service_interest, status, created_at").order("created_at", { ascending: false }).limit(6),
   ]);
 
   const outstanding = (unpaid.data ?? []).reduce((sum, i) => sum + (Number(i.total) - Number(i.amount_paid)), 0);

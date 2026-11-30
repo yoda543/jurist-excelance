@@ -17,14 +17,14 @@ export async function GET(_request: NextRequest, ctx: RouteContext<"/api/documen
   if (!user) return NextResponse.json({ error: "Non authentifié" }, { status: 401 });
 
   const { data: doc } = await supabase
-    .from("documents")
+    .from("case_documents")
     .select("storage_path, name")
     .eq("id", id)
     .maybeSingle();
   if (!doc) return NextResponse.json({ error: "Document introuvable" }, { status: 404 });
 
   const { data, error } = await supabase.storage
-    .from("documents")
+    .from("case_documents")
     .createSignedUrl(doc.storage_path, 60, { download: doc.name });
   if (error || !data) return NextResponse.json({ error: "Fichier indisponible" }, { status: 404 });
 

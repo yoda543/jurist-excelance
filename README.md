@@ -15,19 +15,13 @@ Sans variables Supabase, le site public fonctionne ; les formulaires et espaces 
 
 ## Mise en place de Supabase
 
-1. Créer un projet Supabase, copier l'URL et la clé `anon` dans `.env.local`.
-2. Appliquer les migrations de `supabase/migrations/` dans l'ordre (éditeur SQL, ou `npx supabase link` puis `npx supabase db push`).
-3. **Authentication → URL Configuration** : *Site URL* = `NEXT_PUBLIC_SITE_URL`, ajouter `<site>/auth/callback` aux *Redirect URLs*.
-4. Créer le premier administrateur : inscrivez-vous via `/espace-client/inscription` (ou invitez l'utilisateur depuis le tableau de bord Supabase), puis dans l'éditeur SQL :
+Toute la procédure (création du projet, migrations, authentification, premier administrateur, comptes employés, tâche planifiée) et la documentation complète de la base sont dans **[docs/database.md](docs/database.md)**.
 
-```sql
-update public.profiles set role = 'super_admin'
- where email = 'adresse@exemple.ci';
-delete from public.clients
- where profile_id = (select id from public.profiles where email = 'adresse@exemple.ci');
-```
-
-Il peut ensuite se connecter sur `/administration/connexion`.
+En résumé :
+1. Créer un projet Supabase, renseigner l'URL et la clé `anon` dans `.env.local`.
+2. Exécuter les fichiers de `supabase/migrations/` dans l'ordre.
+3. Déclarer `<site>/auth/callback` dans les URLs de redirection.
+4. S'inscrire, puis dans l'éditeur SQL : `select public.promote_to_staff('vous@exemple.ci', 'super_admin', 'Direction');`
 
 ## Personnaliser le site public
 
@@ -46,12 +40,13 @@ Un témoignage ne peut être publié que si la date de consentement de son auteu
 
 | Rôle | Accès |
 |---|---|
-| `super_admin`, `admin` | Toute l'administration, y compris employés, rapports, paramètres |
-| `juriste`, `assistant` | Administration (hors employés / rapports / paramètres) |
-| `client` | Espace client, limité à ses propres données |
+| `super_admin`, `admin` | Tout |
+| `juriste` | Dossiers dont il est responsable ou membre, et clients liés |
+| `assistant` | Accueil (prospects, agenda) et dossiers dont il est membre |
+| `comptable` | Devis, factures, paiements, dépenses ; consultation des clients et dossiers ; aucun document |
+| `client` | Uniquement ses propres données |
 
-Contrôle à trois niveaux : `src/proxy.ts` (session), `requireRole()` dans les layouts/pages, **RLS PostgreSQL** (source de vérité).
-Le rôle n'est jamais lu depuis les métadonnées modifiables par l'utilisateur ; un trigger bloque toute auto‑promotion.
+Contrôle à trois niveaux : `src/proxy.ts` (session), `requireRole()` côté serveur, **RLS PostgreSQL** (source de vérité, 61 tests dans `supabase/tests/`). Détail : [docs/database.md](docs/database.md#4-rôles-et-droits-daccès).
 
 ## Architecture
 

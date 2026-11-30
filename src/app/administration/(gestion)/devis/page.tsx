@@ -17,7 +17,7 @@ export const metadata: Metadata = { title: "Devis" };
 export default async function QuotesPage() {
   const supabase = await createClient();
   const { data, error } = await supabase
-    .from("quotes")
+    .from("quotations")
     .select("id, number, client_id, status, issue_date, valid_until, total")
     .order("issue_date", { ascending: false })
     .limit(200);

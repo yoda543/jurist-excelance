@@ -18,8 +18,8 @@ export default async function ClientDashboard() {
 
   // La RLS limite automatiquement chaque requête aux données du client connecté.
   const [cases, docs, appts, invoices, updates] = await Promise.all([
-    supabase.from("cases").select("id", { count: "exact", head: true }).in("status", ["ouvert", "en_cours", "en_attente"]),
-    supabase.from("documents").select("id", { count: "exact", head: true }),
+    supabase.from("client_cases").select("id", { count: "exact", head: true }).in("status", ["ouvert", "en_cours", "en_attente"]),
+    supabase.from("case_documents").select("id", { count: "exact", head: true }),
     supabase.from("appointments").select("id", { count: "exact", head: true }).gte("scheduled_at", nowIso).in("status", ["demande", "confirme"]),
     supabase.from("invoices").select("id", { count: "exact", head: true }).in("status", ["emise", "partiellement_payee", "en_retard"]),
     supabase.from("case_updates").select("id, content, created_at, case_id").order("created_at", { ascending: false }).limit(5),

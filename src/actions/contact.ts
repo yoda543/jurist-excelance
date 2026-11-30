@@ -29,7 +29,7 @@ export async function submitContactAction(input: z.input<typeof contactSchema>):
   const d = parsed.data;
   const supabase = await createClient();
   // Pas de .select() : les visiteurs ont le droit d'insérer mais pas de relire (RLS).
-  const { error } = await supabase.from("prospects").insert({
+  const { error } = await supabase.from("leads").insert({
     full_name: d.fullName,
     email: d.email,
     phone: d.phone || null,

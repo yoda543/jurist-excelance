@@ -1,13 +1,16 @@
 import type { AppRole } from "@/types/database";
 
-export const STAFF_ROLES = ["super_admin", "admin", "juriste", "assistant"] as const satisfies readonly AppRole[];
+export const STAFF_ROLES = ["super_admin", "admin", "juriste", "assistant", "comptable"] as const satisfies readonly AppRole[];
 export const ADMIN_ROLES = ["super_admin", "admin"] as const satisfies readonly AppRole[];
+export const FINANCE_ROLES = ["super_admin", "admin", "comptable"] as const satisfies readonly AppRole[];
+export const RECEPTION_ROLES = ["super_admin", "admin", "assistant", "juriste"] as const satisfies readonly AppRole[];
 
 export const ROLE_LABELS: Record<AppRole, string> = {
   super_admin: "Super administrateur",
   admin: "Administrateur",
   juriste: "Juriste",
   assistant: "Assistant(e)",
+  comptable: "Comptable",
   client: "Client",
 };
 

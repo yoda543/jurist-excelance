@@ -7,14 +7,15 @@ import { DataTable } from "@/components/ui/data-table";
 import { EmptyState } from "@/components/ui/feedback";
 import { createClient } from "@/lib/supabase/server";
 import { formatDate, formatFileSize } from "@/lib/utils";
+import { DOCUMENT_TYPE } from "@/lib/labels";
 
 export const metadata: Metadata = { title: "Mes documents" };
 
 export default async function ClientDocumentsPage() {
   const supabase = await createClient();
   const { data, error } = await supabase
-    .from("documents")
-    .select("id, name, mime_type, size_bytes, created_at")
+    .from("case_documents")
+    .select("id, name, document_type, mime_type, size_bytes, created_at")
     .order("created_at", { ascending: false });
 
   return (
@@ -27,6 +28,7 @@ export default async function ClientDocumentsPage() {
             empty={<EmptyState icon={FileText} title="Aucun document" description="Les documents partagés par le cabinet apparaîtront ici." />}
             columns={[
               { key: "name", header: "Document", cell: (r) => <span className="font-medium text-navy">{r.name}</span> },
+              { key: "type", header: "Type", cell: (r) => DOCUMENT_TYPE[r.document_type] },
               { key: "size", header: "Taille", cell: (r) => formatFileSize(r.size_bytes) },
               { key: "date", header: "Ajouté le", cell: (r) => formatDate(r.created_at) },
               {
