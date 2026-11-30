@@ -9,7 +9,10 @@ import { EmptyState } from "@/components/ui/feedback";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { CLIENT_TYPE, PROSPECT_STATUS } from "@/lib/labels";
 import { createClient } from "@/lib/supabase/server";
-import { formatDateTime } from "@/lib/utils";
+import { formatDate, formatDateTime } from "@/lib/utils";
+import { APPOINTMENT_MODE } from "@/lib/labels";
+
+const REQUEST_LABEL = { information: "Information", accompagnement: "Accompagnement", rendez_vous: "Rendez-vous" } as const;
 
 export const metadata: Metadata = { title: "Prospects" };
 
@@ -17,7 +20,7 @@ export default async function ProspectsPage() {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("prospects")
-    .select("id, full_name, email, phone, company_name, client_type, service_interest, message, status, created_at")
+    .select("id, full_name, email, phone, company_name, client_type, service_interest, message, status, created_at, request_type, preferred_date, preferred_mode")
     .order("created_at", { ascending: false })
     .limit(200);
 
@@ -41,7 +44,18 @@ export default async function ProspectsPage() {
                 ),
               },
               { key: "type", header: "Type", cell: (r) => `${CLIENT_TYPE[r.client_type]}${r.company_name ? ` · ${r.company_name}` : ""}` },
-              { key: "service", header: "Domaine", cell: (r) => r.service_interest ?? "—" },
+              {
+                key: "request", header: "Demande",
+                cell: (r) => (
+                  <div>
+                    <p className="font-medium text-navy">{REQUEST_LABEL[r.request_type]}</p>
+                    {r.request_type === "rendez_vous" && (
+                      <p className="text-xs text-muted">{formatDate(r.preferred_date)}{r.preferred_mode ? ` · ${APPOINTMENT_MODE[r.preferred_mode]}` : ""}</p>
+                    )}
+                  </div>
+                ),
+              },
+              { key: "service", header: "Service", cell: (r) => r.service_interest ?? "—" },
               { key: "msg", header: "Message", cell: (r) => <p className="line-clamp-2 max-w-xs text-xs text-muted" title={r.message}>{r.message}</p> },
               { key: "status", header: "Statut", cell: (r) => <StatusBadge value={r.status} map={PROSPECT_STATUS} /> },
             ]}

@@ -24,6 +24,7 @@ export type InvoiceStatus =
   | "annulee";
 export type PaymentMethod = "especes" | "virement" | "cheque" | "mobile_money" | "carte";
 export type PublicationStatus = "brouillon" | "publie" | "archive";
+export type RequestType = "information" | "accompagnement" | "rendez_vous";
 
 type Ts = string;
 type Uuid = string;
@@ -84,6 +85,9 @@ export type Prospect = {
   service_interest: string | null;
   message: string;
   source: string;
+  request_type: RequestType;
+  preferred_date: string | null;
+  preferred_mode: AppointmentMode | null;
   status: ProspectStatus;
   assigned_to: Uuid | null;
   converted_client_id: Uuid | null;
@@ -230,6 +234,20 @@ export type Article = {
   updated_at: Ts;
 }
 
+export type Testimonial = {
+  id: Uuid;
+  author_name: string;
+  author_title: string | null;
+  client_id: Uuid | null;
+  content: string;
+  consent_obtained_at: Ts | null;
+  is_published: boolean;
+  sort_order: number;
+  created_by: Uuid | null;
+  created_at: Ts;
+  updated_at: Ts;
+};
+
 export type Notification = {
   id: Uuid;
   user_id: Uuid;
@@ -287,6 +305,7 @@ export type Database = {
       payments: TableDef<Payment, "invoice_id" | "amount" | "method">;
       partners: TableDef<Partner, "name">;
       articles: TableDef<Article, "title" | "slug">;
+      testimonials: TableDef<Testimonial, "author_name" | "content">;
       notifications: TableDef<Notification, "user_id" | "title">;
       settings: TableDef<Setting, "key" | "value">;
       audit_logs: TableDef<AuditLog, "action" | "entity">;
@@ -311,6 +330,7 @@ export type Database = {
       invoice_status: InvoiceStatus;
       payment_method: PaymentMethod;
       publication_status: PublicationStatus;
+      request_type: RequestType;
     };
     CompositeTypes: { [_ in never]: never };
   };

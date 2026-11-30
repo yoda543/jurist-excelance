@@ -1,54 +1,63 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Building2, UserRound } from "lucide-react";
+import { ComplianceNotice } from "@/components/public/compliance-notice";
+import { Reveal } from "@/components/public/reveal";
 import { CtaBand, PageHero, Section, SectionHeading } from "@/components/public/sections";
-import { businessServices, individualServices } from "@/lib/services";
+import { ServiceCard } from "@/components/public/service-card";
+import { approach } from "@/content/company";
+import { services } from "@/content/services";
 
-export const metadata: Metadata = { title: "Services", description: "Domaines d'intervention de Juris-Excellence pour les entreprises et les particuliers." };
-
-const steps = [
-  { t: "Prise de contact", d: "Vous nous exposez votre besoin via le formulaire ou par téléphone." },
-  { t: "Premier échange", d: "Un membre du cabinet analyse votre situation et précise les enjeux." },
-  { t: "Proposition", d: "Nous vous adressons un devis détaillé décrivant notre intervention." },
-  { t: "Accompagnement", d: "Votre dossier est suivi et consultable depuis votre espace client." },
-];
+export const metadata: Metadata = {
+  title: "Nos services",
+  description: "Assistance administrative, création d'entreprise, gestion documentaire, dossiers de financement, coaching, règlement amiable, mise en relation et suivi de dossiers.",
+};
 
 export default function ServicesPage() {
   return (
     <>
-      <PageHero eyebrow="Services" title="Des domaines d'intervention complémentaires" intro="Conseil, rédaction, accompagnement dans les démarches et assistance en cas de litige : le cabinet intervient à chaque étape." />
+      <PageHero
+        eyebrow="Nos services"
+        title="Un accompagnement complet, de la démarche à son aboutissement"
+        intro="Huit expertises complémentaires pour simplifier et sécuriser vos démarches administratives, contractuelles et organisationnelles."
+        crumbs={[{ href: "/services", label: "Services" }]}
+      />
       <Section tone="white">
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {services.map((s, i) => (
+            <Reveal key={s.slug} delay={(i % 4) * 70}><ServiceCard service={s} /></Reveal>
+          ))}
+        </div>
+        <ComplianceNotice className="mt-12" />
+      </Section>
+
+      <Section>
+        <div className="grid gap-6 md:grid-cols-2">
           {[
-            { href: "/services/entreprises", title: "Entreprises", items: businessServices },
-            { href: "/services/particuliers", title: "Particuliers", items: individualServices },
+            { href: "/services/entreprises", icon: Building2, title: "Vous êtes une entreprise", text: "PME, entrepreneurs, sociétés, commerçants et organisations." },
+            { href: "/services/particuliers", icon: UserRound, title: "Vous êtes un particulier", text: "Démarches personnelles, projets, différends du quotidien, diaspora." },
           ].map((b) => (
-            <Link key={b.href} href={b.href} className="group rounded-lg border border-navy/10 bg-ivory p-8 transition-colors hover:border-gold/60 sm:p-10">
-              <p className="eyebrow">Pour les</p>
-              <h2 className="mt-2 text-4xl">{b.title}</h2>
-              <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-                {b.items.map((s) => (
-                  <li key={s.title} className="flex items-start gap-3 text-sm">
-                    <s.icon className="mt-0.5 size-4 shrink-0 text-gold-700" aria-hidden />{s.title}
-                  </li>
-                ))}
-              </ul>
-              <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-navy">
-                En savoir plus <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+            <Link key={b.href} href={b.href} className="group flex items-center gap-6 rounded-lg border border-navy/10 bg-white p-8 transition-colors hover:border-gold/60">
+              <span className="grid size-14 shrink-0 place-items-center rounded-md bg-navy text-gold"><b.icon className="size-6" aria-hidden /></span>
+              <span className="flex-1">
+                <span className="block font-display text-2xl text-navy">{b.title}</span>
+                <span className="mt-1 block text-sm text-muted">{b.text}</span>
               </span>
+              <ArrowRight className="size-5 text-navy transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>
           ))}
         </div>
       </Section>
-      <Section>
-        <SectionHeading eyebrow="Méthode" title="Comment se déroule notre intervention" />
-        <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((s, i) => (
-            <li key={s.t} className="border-t border-gold/60 pt-5">
+
+      <Section tone="white">
+        <SectionHeading eyebrow="Méthode" title="Comment se déroule notre accompagnement" />
+        <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+          {approach.map((s, i) => (
+            <Reveal as="li" key={s.title} delay={i * 60} className="border-t border-gold/60 pt-5">
               <p className="font-display text-3xl text-gold-700">{String(i + 1).padStart(2, "0")}</p>
-              <p className="mt-3 font-medium text-navy">{s.t}</p>
-              <p className="mt-1.5 text-sm text-muted">{s.d}</p>
-            </li>
+              <p className="mt-3 font-medium text-navy">{s.title}</p>
+              <p className="mt-1.5 text-sm text-muted">{s.text}</p>
+            </Reveal>
           ))}
         </ol>
       </Section>

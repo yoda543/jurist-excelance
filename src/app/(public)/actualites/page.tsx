@@ -27,11 +27,11 @@ export default async function NewsPage() {
   const articles = await getArticles();
   return (
     <>
-      <PageHero eyebrow="Actualités" title="Analyses et informations juridiques" intro="Évolutions législatives, décryptages et informations pratiques publiés par le cabinet." />
+      <PageHero eyebrow="Actualités" title="Actualités et informations pratiques" intro="Informations utiles, évolutions réglementaires et conseils pratiques publiés par notre équipe." />
       <Section tone="white">
         {articles.length === 0 ? (
           <div className="rounded-lg border border-navy/10 bg-ivory">
-            <EmptyState icon={Newspaper} title="Aucune actualité publiée pour le moment." description="Les premières publications du cabinet apparaîtront ici." />
+            <EmptyState icon={Newspaper} title="Aucune actualité publiée pour le moment." description="Nos premières publications apparaîtront ici." />
           </div>
         ) : (
           <ul className="divide-y divide-navy/10 border-y border-navy/10">

@@ -37,7 +37,7 @@ export function AppointmentRequestForm() {
       </Field>
       <Field id="mode" label="Modalité" error={errors.mode?.message}>
         <Select id="mode" {...register("mode")}>
-          <option value="presentiel">Au cabinet</option>
+          <option value="presentiel">À nos bureaux</option>
           <option value="visioconference">Visioconférence</option>
           <option value="telephone">Téléphone</option>
         </Select>

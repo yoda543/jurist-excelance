@@ -37,6 +37,9 @@ export async function submitContactAction(input: z.input<typeof contactSchema>):
     company_name: d.clientType === "entreprise" ? d.companyName || null : null,
     service_interest: d.serviceInterest,
     message: d.message,
+    request_type: d.requestType,
+    preferred_date: d.requestType === "rendez_vous" ? d.preferredDate || null : null,
+    preferred_mode: d.requestType === "rendez_vous" ? d.preferredMode ?? null : null,
   });
 
   if (error) {
@@ -46,6 +49,9 @@ export async function submitContactAction(input: z.input<typeof contactSchema>):
 
   return {
     ok: true,
-    message: "Votre demande a bien été transmise. Un membre du cabinet vous recontactera.",
+    message:
+      d.requestType === "rendez_vous"
+        ? "Votre demande de rendez-vous a bien été transmise. Nous vous recontacterons pour confirmer le créneau."
+        : "Votre demande a bien été transmise. Un membre de notre équipe vous recontactera.",
   };
 }

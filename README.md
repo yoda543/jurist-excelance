@@ -29,6 +29,19 @@ delete from public.clients
 
 Il peut ensuite se connecter sur `/administration/connexion`.
 
+## Personnaliser le site public
+
+| Quoi | Où |
+|---|---|
+| Coordonnées (adresse, téléphone, **WhatsApp**, e-mail, horaires) | `.env.local` → variables `NEXT_PUBLIC_CONTACT_*` (non affichées tant qu'elles sont vides) |
+| Les 8 services (textes, étapes, public visé) | `src/content/services.ts` |
+| Histoire, mission, vision, valeurs, organisation, mention de conformité | `src/content/company.ts` |
+| Profils entreprises / besoins des particuliers | `src/content/segments.ts` |
+| **Photographies** | déposer les fichiers dans `public/images/` puis renseigner `src/content/images.ts` (un visuel graphique s'affiche tant qu'aucune photo n'est définie) |
+| Partenaires, actualités, témoignages | en base (tables `partners`, `articles`, `testimonials`) : rien n'est affiché tant qu'aucun contenu n'est publié |
+
+Un témoignage ne peut être publié que si la date de consentement de son auteur est renseignée (contrainte en base).
+
 ## Rôles
 
 | Rôle | Accès |

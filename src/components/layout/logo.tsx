@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 export function Logo({ tone = "dark", href = "/", compact = false }: { tone?: "dark" | "light"; href?: string; compact?: boolean }) {
   const text = tone === "light" ? "text-ivory" : "text-navy";
   return (
-    <Link href={href} className="group inline-flex items-center gap-3" aria-label="Juris-Excellence — accueil">
+    <Link href={href} className="group inline-flex shrink-0 items-center gap-3 whitespace-nowrap" aria-label="Juris-Excellence — accueil">
       <svg viewBox="0 0 40 40" className="size-10 shrink-0" aria-hidden>
         <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="2" fill={tone === "light" ? "transparent" : "#101E35"} stroke="#D4AF67" strokeWidth="1.5" />
         <text x="20" y="26.5" textAnchor="middle" fontFamily="Cormorant Garamond, Georgia, serif" fontSize="18" fontWeight="600" fill="#D4AF67" letterSpacing="0.5">

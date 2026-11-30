@@ -1,28 +1,41 @@
 import { z } from "zod";
 import { phoneSchema } from "./auth";
+import { SERVICE_TITLES } from "@/content/services";
 
-export const SERVICE_OPTIONS = [
-  "Droit des affaires & des sociétés",
-  "Création et formalités d'entreprise",
-  "Contrats & négociations",
-  "Droit du travail & social",
-  "Recouvrement de créances",
-  "Droit de la famille",
-  "Droit immobilier & foncier",
-  "Assistance contentieuse",
-  "Autre demande",
+export const REQUEST_TYPES = [
+  { value: "information", label: "Une information" },
+  { value: "accompagnement", label: "Un accompagnement" },
+  { value: "rendez_vous", label: "Un rendez-vous" },
 ] as const;
 
-export const contactSchema = z.object({
-  fullName: z.string().trim().min(2, "Nom complet requis").max(120),
-  email: z.string().trim().toLowerCase().email("Adresse e-mail invalide").max(254),
-  phone: phoneSchema.optional().or(z.literal("")),
-  clientType: z.enum(["particulier", "entreprise"]),
-  companyName: z.string().trim().max(160).optional().or(z.literal("")),
-  serviceInterest: z.enum(SERVICE_OPTIONS, { message: "Sélectionnez un domaine" }),
-  message: z.string().trim().min(10, "Votre message doit contenir au moins 10 caractères").max(5000),
-  consent: z.boolean().refine((v) => v, "Votre accord est nécessaire pour traiter la demande"),
-  /** Champ piège anti-robots : doit rester vide. */
-  website: z.string().max(200).optional().or(z.literal("")),
-});
+export const contactSchema = z
+  .object({
+    requestType: z.enum(["information", "accompagnement", "rendez_vous"]),
+    fullName: z.string().trim().min(2, "Nom complet requis").max(120),
+    email: z.string().trim().toLowerCase().email("Adresse e-mail invalide").max(254),
+    phone: phoneSchema.optional().or(z.literal("")),
+    clientType: z.enum(["particulier", "entreprise"]),
+    companyName: z.string().trim().max(160).optional().or(z.literal("")),
+    serviceInterest: z.enum(SERVICE_TITLES, { message: "Sélectionnez un service" }),
+    preferredDate: z.string().optional().or(z.literal("")),
+    preferredMode: z.enum(["presentiel", "visioconference", "telephone"]).optional(),
+    message: z.string().trim().min(10, "Votre message doit contenir au moins 10 caractères").max(5000),
+    consent: z.boolean().refine((v) => v, "Votre accord est nécessaire pour traiter la demande"),
+    /** Champ piège anti-robots : doit rester vide. */
+    website: z.string().max(200).optional().or(z.literal("")),
+  })
+  .superRefine((d, ctx) => {
+    if (d.requestType !== "rendez_vous") return;
+    if (!d.preferredDate) {
+      ctx.addIssue({ code: "custom", path: ["preferredDate"], message: "Indiquez une date souhaitée" });
+      return;
+    }
+    const day = new Date(`${d.preferredDate}T00:00:00Z`);
+    const today = new Date();
+    today.setUTCHours(0, 0, 0, 0);
+    if (Number.isNaN(day.getTime()) || day < today) {
+      ctx.addIssue({ code: "custom", path: ["preferredDate"], message: "Choisissez une date à venir" });
+    }
+    if (!d.preferredMode) ctx.addIssue({ code: "custom", path: ["preferredMode"], message: "Choisissez une modalité" });
+  });
 export type ContactInput = z.infer<typeof contactSchema>;

@@ -39,7 +39,7 @@ export const APPOINTMENT_STATUS: LabelMap = {
 };
 
 export const APPOINTMENT_MODE: Record<string, string> = {
-  presentiel: "Au cabinet",
+  presentiel: "À nos bureaux",
   visioconference: "Visioconférence",
   telephone: "Téléphone",
 };
