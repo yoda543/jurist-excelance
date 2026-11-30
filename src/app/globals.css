@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Identité visuelle Juris-Excellence
+   Bleu nuit #101E35 · Or #D4AF67 · Ivoire #F8F7F3 · Anthracite #333333
+   Note d'accessibilité : l'or #D4AF67 est réservé aux fonds sombres et aux
+   éléments décoratifs ; sur fond clair, le texte doré utilise gold-700.
+--------------------------------------------------------------------------- */
+@theme {
+  --color-navy-50: #eef1f6;
+  --color-navy-100: #d7dde8;
+  --color-navy-200: #aab5ca;
+  --color-navy-300: #7a8aa8;
+  --color-navy-400: #4c5f82;
+  --color-navy-500: #2c3f61;
+  --color-navy-600: #1f3050;
+  --color-navy-700: #172542;
+  --color-navy-800: #132138;
+  --color-navy: #101e35;
+  --color-navy-950: #0a1424;
+
+  --color-gold-50: #fbf7ee;
+  --color-gold-100: #f4ead2;
+  --color-gold-200: #eadaa9;
+  --color-gold-300: #dec584;
+  --color-gold: #d4af67;
+  --color-gold-500: #c49a4b;
+  --color-gold-600: #a67f36;
+  --color-gold-700: #86652b;
+  --color-gold-800: #6a5024;
+
+  --color-ivory: #f8f7f3;
+  --color-ivory-200: #efede6;
+  --color-ivory-300: #e4e1d7;
+  --color-anthracite: #333333;
+  --color-muted: #5f6470;
+
+  --color-success: #2f6b4f;
+  --color-success-bg: #e8f2ec;
+  --color-warning: #8a5a12;
+  --color-warning-bg: #fbf1df;
+  --color-danger: #9b2c2c;
+  --color-danger-bg: #fbeaea;
+  --color-info: #1f4e79;
+  --color-info-bg: #e7eff7;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, "Times New Roman", serif;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  --shadow-card: 0 1px 2px rgb(16 30 53 / 0.04), 0 4px 16px rgb(16 30 53 / 0.05);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-ivory font-sans text-anthracite;
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-navy);
+  }
+  ::selection {
+    background: var(--color-gold-200);
+    color: var(--color-navy);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-600);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-gold-700;
+  }
+  .gold-rule {
+    @apply block h-px w-12 bg-gold;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

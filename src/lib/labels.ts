@@ -1,0 +1,75 @@
+import type { BadgeTone } from "@/components/ui/badge";
+
+type LabelMap = Record<string, { label: string; tone: BadgeTone }>;
+
+export const CASE_STATUS: LabelMap = {
+  ouvert: { label: "Ouvert", tone: "info" },
+  en_cours: { label: "En cours", tone: "gold" },
+  en_attente: { label: "En attente", tone: "warning" },
+  clos: { label: "Clos", tone: "success" },
+  archive: { label: "Archivé", tone: "neutral" },
+};
+
+export const CASE_PRIORITY: LabelMap = {
+  basse: { label: "Basse", tone: "neutral" },
+  normale: { label: "Normale", tone: "info" },
+  haute: { label: "Haute", tone: "warning" },
+  urgente: { label: "Urgente", tone: "danger" },
+};
+
+export const PROSPECT_STATUS: LabelMap = {
+  nouveau: { label: "Nouveau", tone: "gold" },
+  contacte: { label: "Contacté", tone: "info" },
+  qualifie: { label: "Qualifié", tone: "navy" },
+  converti: { label: "Converti", tone: "success" },
+  perdu: { label: "Perdu", tone: "neutral" },
+};
+
+export const CLIENT_STATUS: LabelMap = {
+  actif: { label: "Actif", tone: "success" },
+  inactif: { label: "Inactif", tone: "warning" },
+  archive: { label: "Archivé", tone: "neutral" },
+};
+
+export const APPOINTMENT_STATUS: LabelMap = {
+  demande: { label: "Demandé", tone: "gold" },
+  confirme: { label: "Confirmé", tone: "success" },
+  annule: { label: "Annulé", tone: "danger" },
+  termine: { label: "Terminé", tone: "neutral" },
+};
+
+export const APPOINTMENT_MODE: Record<string, string> = {
+  presentiel: "Au cabinet",
+  visioconference: "Visioconférence",
+  telephone: "Téléphone",
+};
+
+export const QUOTE_STATUS: LabelMap = {
+  brouillon: { label: "Brouillon", tone: "neutral" },
+  envoye: { label: "Envoyé", tone: "info" },
+  accepte: { label: "Accepté", tone: "success" },
+  refuse: { label: "Refusé", tone: "danger" },
+  expire: { label: "Expiré", tone: "warning" },
+};
+
+export const INVOICE_STATUS: LabelMap = {
+  brouillon: { label: "Brouillon", tone: "neutral" },
+  emise: { label: "Émise", tone: "info" },
+  partiellement_payee: { label: "Partiellement payée", tone: "gold" },
+  payee: { label: "Payée", tone: "success" },
+  en_retard: { label: "En retard", tone: "danger" },
+  annulee: { label: "Annulée", tone: "neutral" },
+};
+
+export const PAYMENT_METHOD: Record<string, string> = {
+  especes: "Espèces",
+  virement: "Virement",
+  cheque: "Chèque",
+  mobile_money: "Mobile Money",
+  carte: "Carte bancaire",
+};
+
+export const CLIENT_TYPE: Record<string, string> = {
+  particulier: "Particulier",
+  entreprise: "Entreprise",
+};

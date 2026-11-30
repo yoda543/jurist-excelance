@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import { FolderKanban } from "lucide-react";
+import { PageHeader } from "@/components/dashboard/page-header";
+import { QueryError } from "@/components/dashboard/query-error";
+import { NextStepNote } from "@/components/dashboard/next-step-note";
+import { Card } from "@/components/ui/card";
+import { DataTable } from "@/components/ui/data-table";
+import { EmptyState } from "@/components/ui/feedback";
+import { StatusBadge } from "@/components/ui/status-badge";
+import { getClientNames, getProfileNames } from "@/lib/data/lookups";
+import { CASE_PRIORITY, CASE_STATUS } from "@/lib/labels";
+import { createClient } from "@/lib/supabase/server";
+import { formatDate } from "@/lib/utils";
+
+export const metadata: Metadata = { title: "Dossiers" };
+
+export default async function AdminCasesPage() {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("cases")
+    .select("id, reference, title, client_id, status, priority, assigned_to, opened_at")
+    .order("opened_at", { ascending: false })
+    .limit(200);
+  const rows = data ?? [];
+  const [clients, staff] = await Promise.all([getClientNames(rows.map((r) => r.client_id)), getProfileNames(rows.map((r) => r.assigned_to))]);
+
+  return (
+    <>
+      <PageHeader title="Dossiers" description="Ensemble des dossiers ouverts par le cabinet." />
+      <Card>
+        {error ? <QueryError what="les dossiers" /> : (
+          <DataTable
+            rows={rows}
+            empty={<EmptyState icon={FolderKanban} title="Aucun dossier" />}
+            columns={[
+              { key: "ref", header: "Référence", cell: (r) => <span className="font-mono text-xs text-navy">{r.reference}</span> },
+              { key: "title", header: "Intitulé", cell: (r) => <span className="font-medium text-navy">{r.title}</span> },
+              { key: "client", header: "Client", cell: (r) => clients.get(r.client_id) ?? "—" },
+              { key: "resp", header: "Responsable", cell: (r) => (r.assigned_to && staff.get(r.assigned_to)) || "Non affecté" },
+              { key: "prio", header: "Priorité", cell: (r) => <StatusBadge value={r.priority} map={CASE_PRIORITY} /> },
+              { key: "status", header: "Statut", cell: (r) => <StatusBadge value={r.status} map={CASE_STATUS} /> },
+              { key: "date", header: "Ouvert le", cell: (r) => formatDate(r.opened_at) },
+            ]}
+          />
+        )}
+      </Card>
+      <NextStepNote>Ouverture de dossier, suivi chronologique et dépôt de documents : prévus à l&apos;étape « Gestion des dossiers ».</NextStepNote>
+    </>
+  );
+}
