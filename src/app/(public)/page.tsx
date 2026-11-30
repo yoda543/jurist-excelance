@@ -6,7 +6,7 @@ import { ComplianceNotice } from "@/components/public/compliance-notice";
 import { ContactChannels } from "@/components/public/contact-channels";
 import { PartnersShowcase } from "@/components/public/partners-showcase";
 import { GroupEntities } from "@/components/public/group-entities";
-import { BigItiButton } from "@/components/public/big-iti";
+import { BigItiExpertise } from "@/components/public/big-iti";
 import { Reveal } from "@/components/public/reveal";
 import { ServiceCard } from "@/components/public/service-card";
 import { Testimonials } from "@/components/public/testimonials";
@@ -72,7 +72,7 @@ export default function HomePage() {
       {/* OFFRES */}
       <Section id="offres">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeading eyebrow="Nos offres" title="Six domaines de prestations, deux formules" intro="Choisissez l'accompagnement qui correspond à votre besoin, ponctuel ou régulier." />
+          <SectionHeading eyebrow="Nos offres" title="6 domaines de prestations + 2 formules commerciales" intro="Choisissez l'accompagnement qui correspond à votre besoin, ponctuel ou régulier." />
           <ButtonLink href="/services" variant="outline">Voir le détail des offres</ButtonLink>
         </div>
         <div className="mt-12 grid grid-cols-1 gap-5 min-[480px]:grid-cols-2 lg:grid-cols-4">
@@ -80,13 +80,9 @@ export default function HomePage() {
             <Reveal key={s.slug} delay={(i % 4) * 70}><ServiceCard service={s} /></Reveal>
           ))}
         </div>
-        <div className="mt-10 flex flex-col items-start gap-4 rounded-lg border border-navy/10 bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-muted">
-            <strong className="text-navy">Solutions informatiques et digitales :</strong> réalisées par BIG ITI, entité technologique du groupe LBF DISTRIBUTION.
-          </p>
-          <BigItiButton variant="primary" className="shrink-0" />
-        </div>
       </Section>
+
+      <BigItiExpertise />
 
       {/* ENTREPRISES */}
       <Section tone="white" id="entreprises">

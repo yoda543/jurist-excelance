@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
-import { BIG_ITI_URL, bigItiDomains } from "@/content/big-iti";
+import { BIG_ITI_URL, bigItiDomains, bigItiSummary } from "@/content/big-iti";
 import { buttonClasses } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Reveal } from "./reveal";
@@ -47,5 +47,48 @@ export function BigItiNotice({ className }: { className?: string }) {
     <p className={cn("rounded-md border border-navy/10 bg-ivory p-4 text-sm leading-relaxed text-muted", className)}>
       <strong className="text-navy">BIG ITI</strong> est l&apos;entité technologique du groupe <strong className="text-navy">LBF DISTRIBUTION</strong>. Elle réalise ses propres prestations technologiques et en assume l&apos;entière responsabilité ; JURIS-EXCELLENCE vous oriente et transmet votre demande.
     </p>
+  );
+}
+
+/**
+ * Bloc « BIG ITI — Expertise technologique du groupe » :
+ * 10 domaines d'expertise technologique, chacun menant à une demande de devis.
+ */
+export function BigItiExpertise({ id = "big-iti" }: { id?: string }) {
+  return (
+    <section id={id} className="scroll-mt-24 bg-navy py-20 text-ivory sm:py-28">
+      <div className="container-page">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="inline-flex items-center gap-2 rounded-full border border-gold/40 px-4 py-1.5 text-xs font-bold tracking-[0.2em] text-gold">
+            BIG ITI · GROUPE LBF DISTRIBUTION
+          </p>
+          <h2 className="mt-6 text-3xl leading-tight !text-ivory sm:text-[2.8rem]">BIG ITI — Expertise technologique du groupe</h2>
+          <p className="mt-4 font-display text-2xl text-gold">10 domaines d&apos;expertise technologique</p>
+          <p className="mt-4 text-sm leading-relaxed text-ivory/70 sm:text-base">{bigItiSummary}.</p>
+        </div>
+        <ul className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {bigItiDomains.map((d, i) => (
+            <Reveal as="li" key={d.key} delay={(i % 5) * 50}>
+              <Link
+                href={`/contact?type=devis&service=solutions-informatiques-digitales&domaine=${d.key}#formulaire`}
+                className="group flex h-full flex-col items-center gap-3 rounded-lg border border-ivory/10 bg-navy-800 px-4 py-6 text-center transition-colors hover:border-gold/60 hover:bg-navy-700"
+              >
+                <span className="grid size-12 place-items-center rounded-md border border-gold/30 text-gold transition-colors group-hover:bg-gold group-hover:text-navy">
+                  <d.icon className="size-5" aria-hidden />
+                </span>
+                <span className="font-display text-sm text-gold/70">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-sm font-medium leading-snug text-ivory">{d.shortLabel}</span>
+              </Link>
+            </Reveal>
+          ))}
+        </ul>
+        <div className="mt-12 flex flex-col items-center gap-4">
+          <BigItiButton />
+          <p className="max-w-2xl text-center text-xs leading-relaxed text-ivory/50">
+            BIG ITI est l&apos;entité technologique du groupe LBF DISTRIBUTION ; elle réalise ses propres prestations et en assume la responsabilité.
+          </p>
+        </div>
+      </div>
+    </section>
   );
 }

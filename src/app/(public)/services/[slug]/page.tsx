@@ -76,7 +76,7 @@ export default async function ServiceDetailPage(props: PageProps<"/services/[slu
             {isBigIti ? (
               <div>
                 <h2 className="text-3xl">{service.includedLabel}</h2>
-                <p className="mt-3 text-muted">Dix domaines d&apos;expertise, chacun accessible sur demande de devis.</p>
+                <p className="mt-3 text-muted">IA · Automatisation · Cybersécurité · Développement · Marketing digital · Data · Infrastructures · Robotique · Formation · Solutions technologiques — chacun accessible sur demande de devis.</p>
                 <div className="mt-8"><BigItiDomains /></div>
                 <div className="mt-8"><BigItiButton variant="primary" /></div>
               </div>

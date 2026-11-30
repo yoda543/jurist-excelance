@@ -2,14 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Building2, Check, UserRound } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
-import { BigItiButton, BigItiNotice } from "@/components/public/big-iti";
+import { BigItiExpertise } from "@/components/public/big-iti";
 import { ComplianceNotice } from "@/components/public/compliance-notice";
 import { GroupEntities } from "@/components/public/group-entities";
 import { Reveal } from "@/components/public/reveal";
 import { CtaBand, PageHero, Section, SectionHeading } from "@/components/public/sections";
 import { ServiceCard } from "@/components/public/service-card";
 import { ServiceIllustration } from "@/components/public/service-illustration";
-import { bigItiDomains } from "@/content/big-iti";
 import { approach } from "@/content/company";
 import { domains, formulas } from "@/content/services";
 
@@ -20,7 +19,7 @@ export const metadata: Metadata = {
 
 const anchors = [
   { id: "domaines", label: "Domaines de prestations" },
-  { id: "big-iti", label: "Solutions digitales · BIG ITI" },
+  { id: "big-iti", label: "BIG ITI — Expertise technologique" },
   { id: "formules", label: "Formules" },
   { id: "methode", label: "Méthode" },
 ];
@@ -30,7 +29,7 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Nos offres"
-        title="Six domaines de prestations et deux formules commerciales"
+        title="6 domaines de prestations + 2 formules commerciales"
         intro="Un accompagnement administratif, professionnel et organisationnel complet, complété par les solutions technologiques de BIG ITI."
         crumbs={[{ href: "/services", label: "Services" }]}
       >
@@ -46,7 +45,7 @@ export default function ServicesPage() {
 
       {/* DOMAINES */}
       <Section tone="white" id="domaines">
-        <SectionHeading eyebrow="Domaines de prestations" title="Six domaines d'intervention" />
+        <SectionHeading eyebrow="6 domaines de prestations" title="Nos domaines d'intervention" />
         <div className="mt-12 grid grid-cols-1 gap-5 min-[480px]:grid-cols-2 lg:grid-cols-3">
           {domains.map((s, i) => <Reveal key={s.slug} delay={(i % 3) * 70}><ServiceCard service={s} /></Reveal>)}
         </div>
@@ -54,34 +53,19 @@ export default function ServicesPage() {
       </Section>
 
       {/* BIG ITI */}
-      <Section id="big-iti">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-7">
-            <p className="eyebrow">05 · Solutions informatiques et digitales</p>
-            <h2 className="mt-4 text-3xl leading-tight sm:text-[2.6rem]">BIG ITI, l&apos;entité technologique du groupe LBF DISTRIBUTION</h2>
-            <p className="mt-5 leading-relaxed text-muted">
-              À travers BIG ITI, notre entité spécialisée dans les technologies et l&apos;innovation, nous accompagnons les entreprises et les particuliers dans leur transformation numérique : solutions informatiques, intelligence artificielle, marketing digital, développement logiciel et cybersécurité.
-            </p>
-            <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-              {bigItiDomains.map((d) => (
-                <li key={d.key} className="flex items-center gap-2.5 text-sm text-anthracite"><Check className="size-4 shrink-0 text-gold-700" aria-hidden />{d.title}</li>
-              ))}
-            </ul>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <BigItiButton />
-              <ButtonLink href="/services/solutions-informatiques-digitales" variant="outline" size="lg">Voir le détail des domaines</ButtonLink>
-            </div>
-          </div>
-          <div className="lg:col-span-5">
-            <ServiceIllustration category="solutions_digitales" alt="Solutions technologiques BIG ITI" className="aspect-[4/3] w-full rounded-lg" />
-          </div>
+      <BigItiExpertise />
+      <Section tone="white" className="!py-12">
+        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <p className="max-w-2xl text-muted">
+            À travers BIG ITI, notre entité spécialisée dans les technologies et l&apos;innovation, nous accompagnons les entreprises et les particuliers dans leur transformation numérique.
+          </p>
+          <ButtonLink href="/services/solutions-informatiques-digitales" variant="outline" size="lg">Voir le détail des 10 domaines</ButtonLink>
         </div>
-        <BigItiNotice className="mt-10" />
       </Section>
 
       {/* FORMULES */}
       <Section tone="navy" id="formules">
-        <SectionHeading light eyebrow="Formules commerciales" title="Un besoin régulier ou ponctuel ?" align="center" intro="Les tarifs sont établis sur devis, selon vos besoins." />
+        <SectionHeading light eyebrow="2 formules commerciales" title="Un besoin régulier ou ponctuel ?" align="center" intro="Les tarifs sont établis sur devis, selon vos besoins." />
         <div className="mt-14 grid gap-6 md:grid-cols-2">
           {formulas.map((f, i) => (
             <Reveal key={f.slug} delay={i * 90} className="flex flex-col overflow-hidden rounded-lg border border-ivory/10 bg-navy-800">
