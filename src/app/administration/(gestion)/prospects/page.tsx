@@ -7,12 +7,13 @@ import { Card } from "@/components/ui/card";
 import { DataTable } from "@/components/ui/data-table";
 import { EmptyState } from "@/components/ui/feedback";
 import { StatusBadge } from "@/components/ui/status-badge";
+import { Badge } from "@/components/ui/badge";
 import { CLIENT_TYPE, PROSPECT_STATUS } from "@/lib/labels";
 import { createClient } from "@/lib/supabase/server";
 import { formatDate, formatDateTime } from "@/lib/utils";
 import { APPOINTMENT_MODE } from "@/lib/labels";
 
-const REQUEST_LABEL = { information: "Information", accompagnement: "Accompagnement", rendez_vous: "Rendez-vous" } as const;
+const REQUEST_LABEL = { information: "Information", devis: "Devis", accompagnement: "Accompagnement", rendez_vous: "Rendez-vous" } as const;
 
 export const metadata: Metadata = { title: "Prospects" };
 
@@ -20,7 +21,7 @@ export default async function ProspectsPage() {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("leads")
-    .select("id, full_name, email, phone, company_name, client_type, service_interest, message, status, created_at, request_type, preferred_date, preferred_mode")
+    .select("id, full_name, email, phone, company_name, client_type, service_interest, message, status, created_at, request_type, preferred_date, preferred_mode, entity")
     .order("created_at", { ascending: false })
     .limit(200);
 
@@ -55,7 +56,15 @@ export default async function ProspectsPage() {
                   </div>
                 ),
               },
-              { key: "service", header: "Service", cell: (r) => r.service_interest ?? "—" },
+              {
+                key: "service", header: "Catégorie",
+                cell: (r) => (
+                  <div className="space-y-1">
+                    <Badge tone={r.entity === "big_iti" ? "gold" : "navy"}>{r.entity === "big_iti" ? "BIG ITI" : "JURIS-EXCELLENCE"}</Badge>
+                    <p className="text-xs text-anthracite">{r.service_interest ?? "—"}</p>
+                  </div>
+                ),
+              },
               { key: "msg", header: "Message", cell: (r) => <p className="line-clamp-2 max-w-xs text-xs text-muted" title={r.message}>{r.message}</p> },
               { key: "status", header: "Statut", cell: (r) => <StatusBadge value={r.status} map={PROSPECT_STATUS} /> },
             ]}

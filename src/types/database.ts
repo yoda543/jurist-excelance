@@ -25,7 +25,7 @@ export type InvoiceStatus =
   | "annulee";
 export type PaymentMethod = "especes" | "virement" | "cheque" | "mobile_money" | "carte";
 export type PublicationStatus = "brouillon" | "publie" | "archive";
-export type RequestType = "information" | "accompagnement" | "rendez_vous";
+export type RequestType = "information" | "devis" | "accompagnement" | "rendez_vous";
 export type DocumentType = "piece_identite" | "contrat" | "courrier" | "acte" | "justificatif" | "formulaire" | "rapport" | "facture" | "autre";
 export type DocumentConfidentiality = "client" | "equipe" | "restreint";
 export type CaseMemberRole = "collaborateur" | "assistant" | "observateur";
@@ -33,7 +33,7 @@ export type TaskStatus = "a_faire" | "en_cours" | "terminee" | "annulee";
 export type PaymentStatus = "valide" | "annule";
 export type ExpenseCategory = "loyer" | "salaires" | "fournitures" | "deplacements" | "frais_administratifs" | "honoraires_partenaires" | "telecommunications" | "informatique" | "communication" | "autre";
 export type ExpenseStatus = "en_attente" | "approuvee" | "payee" | "rejetee";
-export type ServiceType = "assistance-administrative" | "creation-entreprise" | "gestion-documentaire" | "dossiers-financement" | "coaching-developpement" | "negociation-reglement-amiable" | "mise-en-relation" | "suivi-administratif" | "autre";
+export type ServiceType = "assistance-administrative" | "mise-en-relation" | "dossiers-pret-bancaire" | "coaching-developpement" | "solutions-informatiques-digitales" | "ressources-humaines" | "abonnement-mensuel" | "prestation-a-la-carte" | "creation-entreprise" | "gestion-documentaire" | "dossiers-financement" | "negociation-reglement-amiable" | "suivi-administratif" | "autre";
 
 type Ts = string;
 type Uuid = string;
@@ -102,6 +102,9 @@ export type Lead = {
   message: string;
   source: string;
   request_type: RequestType;
+  entity: "juris_excellence" | "big_iti";
+  service_category: string | null;
+  big_iti_subcategory: string | null;
   preferred_date: string | null;
   preferred_mode: AppointmentMode | null;
   status: LeadStatus;

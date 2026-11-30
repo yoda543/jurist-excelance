@@ -5,6 +5,7 @@ import { ComplianceNotice } from "@/components/public/compliance-notice";
 import { ContactChannels } from "@/components/public/contact-channels";
 import { PageHero, Section } from "@/components/public/sections";
 import { getService } from "@/content/services";
+import { getBigItiDomain } from "@/content/big-iti";
 import { site, whatsappUrl } from "@/lib/site";
 import { ButtonLink } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/public/whatsapp-icon";
@@ -14,20 +15,21 @@ export const metadata: Metadata = {
   description: "Contactez JURIS-EXCELLENCE CONSEIL & ASSISTANCE à Abidjan : formulaire, téléphone, WhatsApp, e-mail et demande de rendez-vous.",
 };
 
-const TYPES = { information: "information", accompagnement: "accompagnement", "rendez-vous": "rendez_vous" } as const;
+const TYPES = { information: "information", devis: "devis", accompagnement: "accompagnement", "rendez-vous": "rendez_vous" } as const;
 
 export default async function ContactPage(props: PageProps<"/contact">) {
   const sp = await props.searchParams;
   const typeParam = typeof sp.type === "string" ? sp.type : "";
   const defaultType = TYPES[typeParam as keyof typeof TYPES] ?? "information";
   const service = typeof sp.service === "string" ? getService(sp.service) : undefined;
+  const subdomain = service?.entity === "big_iti" && typeof sp.domaine === "string" ? getBigItiDomain(sp.domaine) : undefined;
   const wa = whatsappUrl(service ? `Bonjour, je souhaite un accompagnement pour : ${service.title}.` : undefined);
 
   return (
     <>
       <PageHero
         eyebrow="Contact"
-        title={defaultType === "rendez_vous" ? "Demander un rendez-vous" : "Parlons de votre situation"}
+        title={defaultType === "rendez_vous" ? "Demander un rendez-vous" : defaultType === "devis" ? "Demander un devis" : "Parlons de votre situation"}
         intro="Votre demande est transmise directement à notre équipe, qui vous recontacte dans les meilleurs délais."
         crumbs={[{ href: "/contact", label: "Contact" }]}
       />
@@ -61,7 +63,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
             <div className="scroll-mt-28 rounded-lg border border-navy/10 bg-ivory/50 p-6 sm:p-10">
               <h2 className="text-3xl">Votre demande</h2>
               <p className="mt-2 mb-8 text-sm text-muted">Les champs marqués d&apos;un astérisque sont obligatoires.</p>
-              <ContactForm key={`${defaultType}-${service?.slug ?? ""}`} defaultType={defaultType} defaultService={service?.title} />
+              <ContactForm key={`${defaultType}-${service?.slug ?? ""}-${subdomain?.key ?? ""}`} defaultType={defaultType} defaultCategory={service?.category} defaultSubcategory={subdomain?.key} />
             </div>
           </div>
         </div>

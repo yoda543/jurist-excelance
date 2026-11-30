@@ -1,6 +1,6 @@
 # Base de données JURIS-EXCELLENCE
 
-Supabase PostgreSQL · 22 tables · 2 vues · 86 politiques RLS · 54 déclencheurs.
+Supabase PostgreSQL · 9 migrations · 22 tables · 2 vues · 86 politiques RLS · 54 déclencheurs.
 Toutes les montants sont en **FCFA (XOF)**, sans centimes.
 
 - [1. Mise en place sur Supabase](#1-mise-en-place-sur-supabase)
@@ -83,6 +83,8 @@ select cron.schedule('factures-en-retard', '0 6 * * *', $$select public.mark_ove
 | `20261202000100_roles_enums.sql` | Rôle `comptable` |
 | `20261202000200_restructuration.sql` | Renommages, statut utilisateur, dossiers, tâches, équipe, confidentialité, dépenses, calculs, audit détaillé, vues |
 | `20261202000300_rls_policies.sql` | Reconstruction complète de la RLS et du Storage, outil `promote_to_staff` |
+| `20261203000100_request_type_devis.sql` | Type de demande « devis » |
+| `20261203000200_catalogue_entites.sql` | Prospects : entité (JURIS-EXCELLENCE / BIG ITI), catégorie du catalogue, sous-catégorie BIG ITI ; nouveaux types de prestation des dossiers |
 
 Les migrations sont **incrémentales** : une base déjà initialisée avec les migrations précédentes est mise à niveau sans perte de données (scénario testé).
 
@@ -124,7 +126,7 @@ erDiagram
 | **profiles** | Utilisateurs (1-1 avec `auth.users`) | id, first_name, last_name, email, phone, role, **status** (actif/suspendu/desactive), created_at |
 | **employees** | Fiche RH des comptes internes | profile_id, job_title, department, hire_date |
 | **clients** | Particuliers et entreprises (avec ou sans compte) | type, nom/prénom ou raison sociale, RCCM, NCC, email, téléphones, interlocuteur, adresse, commune, BP, ville, pays, chargé de clientèle |
-| **leads** | Demandes entrantes du site | identité, type de demande, service, date/modalité de RDV souhaitées, statut, affectation, conversion |
+| **leads** | Demandes entrantes du site | identité, type de demande (information, devis, accompagnement, rendez-vous), **entity** (`juris_excellence` / `big_iti`), **service_category** (8 rubriques), **big_iti_subcategory** (10 domaines), date/modalité de RDV souhaitées, statut, affectation, conversion |
 | **cases** | Dossiers | **reference** auto `JE-AAAA-00001`, client, **service_type**, description, **responsable** (`assigned_to`), opened_at, **due_date** (livraison prévue), statut, priorité, **observations** (internes) |
 | **case_members** | Équipe d'un dossier | case_id, profile_id, rôle dans le dossier |
 | **case_tasks** | Tâches | titre, statut, priorité, assignée à, échéance, date de réalisation |
@@ -153,7 +155,8 @@ erDiagram
 - Montants positifs ; devise forcée à `XOF` ; payé ≤ total.
 - Dépense payée ⇒ date et moyen de paiement ; dépense refacturable ⇒ dossier.
 - Témoignage publié ⇒ consentement recueilli.
-- `service_type` limité aux 8 prestations du catalogue (+ `autre`).
+- `service_type` limité aux rubriques du catalogue (+ anciennes valeurs et `autre`).
+- Prospects : une demande « solutions digitales » relève obligatoirement de BIG ITI, et une sous-catégorie BIG ITI n'est acceptée que pour BIG ITI.
 
 ### 3.5 Index
 Statuts, dates d'échéance, clés étrangères, recherche sur noms, e-mails, téléphones, raison sociale et intitulés (index insensibles à la casse), journal par client / dossier / auteur.

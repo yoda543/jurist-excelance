@@ -7,13 +7,14 @@ import { CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { submitContactAction } from "@/actions/contact";
 import { contactSchema, REQUEST_TYPES, type ContactInput } from "@/lib/validations/contact";
-import { SERVICE_TITLES } from "@/content/services";
+import { CATEGORY_LABELS, SERVICE_CATEGORIES, type ServiceCategory } from "@/content/services";
+import { BIG_ITI_URL, bigItiDomains, type BigItiSubcategory } from "@/content/big-iti";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/form-controls";
 import { cn } from "@/lib/utils";
 import { applyServerErrors } from "./use-server-errors";
 
-type Props = { defaultService?: string; defaultType?: ContactInput["requestType"] };
+type Props = { defaultCategory?: ServiceCategory; defaultSubcategory?: BigItiSubcategory; defaultType?: ContactInput["requestType"] };
 
 function todayIso() {
   return new Date().toISOString().slice(0, 10);
@@ -22,14 +23,15 @@ function todayIso() {
 const radioCard =
   "flex cursor-pointer items-center gap-3 rounded-md border border-navy/15 bg-white px-4 py-3 text-sm transition-colors hover:border-navy/30 has-[:checked]:border-navy has-[:checked]:bg-navy/[0.03] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold/40";
 
-export function ContactForm({ defaultService, defaultType = "information" }: Props) {
+export function ContactForm({ defaultCategory, defaultSubcategory, defaultType = "information" }: Props) {
   const [sent, setSent] = useState<string | null>(null);
   const defaults: Partial<ContactInput> = {
     requestType: defaultType,
     clientType: "particulier",
     consent: false,
     website: "",
-    serviceInterest: defaultService && SERVICE_TITLES.includes(defaultService) ? defaultService : undefined,
+    serviceCategory: defaultCategory,
+    bigItiSubcategory: defaultCategory === "solutions_digitales" ? defaultSubcategory ?? "" : "",
     preferredMode: "presentiel",
   };
   const {
@@ -38,6 +40,8 @@ export function ContactForm({ defaultService, defaultType = "information" }: Pro
   } = useForm<ContactInput>({ resolver: zodResolver(contactSchema), defaultValues: defaults });
   const clientType = watch("clientType");
   const requestType = watch("requestType");
+  const serviceCategory = watch("serviceCategory");
+  const isBigIti = serviceCategory === "solutions_digitales";
 
   const onSubmit = async (values: ContactInput) => {
     try {
@@ -71,7 +75,7 @@ export function ContactForm({ defaultService, defaultType = "information" }: Pro
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-5 sm:grid-cols-2">
       <fieldset className="sm:col-span-2">
         <legend className="mb-2 text-sm font-medium text-navy">Vous souhaitez</legend>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {REQUEST_TYPES.map((t) => (
             <label key={t.value} className={radioCard}>
               <input type="radio" value={t.value} {...register("requestType")} className="accent-navy" />
@@ -107,12 +111,27 @@ export function ContactForm({ defaultService, defaultType = "information" }: Pro
       <Field id="phone" label="Téléphone / WhatsApp" error={err("phone")} hint="Ex. +225 07 00 00 00 00">
         <Input id="phone" type="tel" autoComplete="tel" inputMode="tel" aria-invalid={!!errors.phone} {...register("phone")} />
       </Field>
-      <Field id="serviceInterest" label="Service concerné" required error={err("serviceInterest")} className="sm:col-span-2">
-        <Select id="serviceInterest" defaultValue={defaults.serviceInterest ?? ""} aria-invalid={!!errors.serviceInterest} {...register("serviceInterest")}>
+      <Field id="serviceCategory" label="Catégorie de votre demande" required error={err("serviceCategory")} className="sm:col-span-2">
+        <Select id="serviceCategory" defaultValue={defaults.serviceCategory ?? ""} aria-invalid={!!errors.serviceCategory} {...register("serviceCategory")}>
           <option value="" disabled>Sélectionnez…</option>
-          {SERVICE_TITLES.map((s) => <option key={s} value={s}>{s}</option>)}
+          {SERVICE_CATEGORIES.map((c, i) => <option key={c} value={c}>{i + 1}. {CATEGORY_LABELS[c]}</option>)}
         </Select>
       </Field>
+
+      {isBigIti && (
+        <div className="rounded-md border border-gold/40 bg-gold-50 p-4 sm:col-span-2">
+          <p className="mb-3 text-sm text-anthracite">
+            Les solutions technologiques sont réalisées par <strong className="text-navy">BIG ITI</strong>, entité technologique du groupe LBF DISTRIBUTION. Votre demande lui sera transmise.{" "}
+            <a href={BIG_ITI_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-navy underline underline-offset-2">big-iti.com</a>
+          </p>
+          <Field id="bigItiSubcategory" label="Domaine BIG ITI" required error={err("bigItiSubcategory")}>
+            <Select id="bigItiSubcategory" defaultValue={defaults.bigItiSubcategory ?? ""} aria-invalid={!!errors.bigItiSubcategory} {...register("bigItiSubcategory")}>
+              <option value="">Sélectionnez…</option>
+              {bigItiDomains.map((d) => <option key={d.key} value={d.key}>{d.formLabel}</option>)}
+            </Select>
+          </Field>
+        </div>
+      )}
 
       <div className={cn("grid gap-5 sm:col-span-2 sm:grid-cols-2", requestType !== "rendez_vous" && "hidden")}>
         <Field id="preferredDate" label="Date souhaitée" required error={err("preferredDate")} hint="Nous confirmerons le créneau avec vous.">
@@ -140,14 +159,14 @@ export function ContactForm({ defaultService, defaultType = "information" }: Pro
       <div className="sm:col-span-2">
         <label className="flex items-start gap-3 text-sm text-anthracite">
           <Checkbox aria-invalid={!!errors.consent} {...register("consent")} />
-          <span>J&apos;accepte que mes informations soient utilisées par JURIS-EXCELLENCE pour traiter ma demande et me recontacter. Elles ne sont jamais cédées à des tiers.</span>
+          <span>J&apos;accepte que mes informations soient utilisées pour traiter ma demande et me recontacter{isBigIti ? ", y compris leur transmission à BIG ITI (groupe LBF DISTRIBUTION)" : ""}. Elles ne sont jamais cédées à des tiers extérieurs au groupe.</span>
         </label>
         {errors.consent && <p role="alert" className="mt-1.5 text-xs font-medium text-danger">{errors.consent.message}</p>}
       </div>
 
       <div className="sm:col-span-2">
         <Button type="submit" size="lg" loading={isSubmitting} className="w-full sm:w-auto">
-          {requestType === "rendez_vous" ? "Demander ce rendez-vous" : "Envoyer ma demande"}
+          {requestType === "rendez_vous" ? "Demander ce rendez-vous" : requestType === "devis" ? "Demander mon devis" : "Envoyer ma demande"}
         </Button>
       </div>
     </form>

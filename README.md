@@ -28,7 +28,11 @@ En résumé :
 | Quoi | Où |
 |---|---|
 | Coordonnées (adresse, téléphone, **WhatsApp**, e-mail, horaires) | `.env.local` → variables `NEXT_PUBLIC_CONTACT_*` (non affichées tant qu'elles sont vides) |
-| Les 8 services (textes, étapes, public visé) | `src/content/services.ts` |
+| Les 8 offres (6 domaines + 2 formules : présentation, objectifs, prestations, public, modalités) | `src/content/services.ts` |
+| Domaines de BIG ITI (entité technologique du groupe) | `src/content/big-iti.ts` |
+| Entités du groupe LBF DISTRIBUTION | `src/content/entities.ts` |
+| Logo LBF (en-tête, icône d'onglet, section entités) | `public/images/brand/` |
+| Photos des cartes d'offres (illustration vectorielle par défaut) | `src/content/images.ts` → `serviceImages` |
 | Histoire, mission, vision, valeurs, organisation, mention de conformité | `src/content/company.ts` |
 | Profils entreprises / besoins des particuliers | `src/content/segments.ts` |
 | **Photographies** | déposer les fichiers dans `public/images/` puis renseigner `src/content/images.ts` (un visuel graphique s'affiche tant qu'aucune photo n'est définie) |

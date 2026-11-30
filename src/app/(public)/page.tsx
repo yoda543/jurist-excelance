@@ -5,6 +5,8 @@ import { CtaBand, Section, SectionHeading } from "@/components/public/sections";
 import { ComplianceNotice } from "@/components/public/compliance-notice";
 import { ContactChannels } from "@/components/public/contact-channels";
 import { PartnersShowcase } from "@/components/public/partners-showcase";
+import { GroupEntities } from "@/components/public/group-entities";
+import { BigItiButton } from "@/components/public/big-iti";
 import { Reveal } from "@/components/public/reveal";
 import { ServiceCard } from "@/components/public/service-card";
 import { Testimonials } from "@/components/public/testimonials";
@@ -67,16 +69,22 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* SERVICES */}
-      <Section>
+      {/* OFFRES */}
+      <Section id="offres">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeading eyebrow="Nos services" title="Huit expertises au service de vos projets" />
-          <ButtonLink href="/services" variant="outline">Tous les services</ButtonLink>
+          <SectionHeading eyebrow="Nos offres" title="Six domaines de prestations, deux formules" intro="Choisissez l'accompagnement qui correspond à votre besoin, ponctuel ou régulier." />
+          <ButtonLink href="/services" variant="outline">Voir le détail des offres</ButtonLink>
         </div>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-1 gap-5 min-[480px]:grid-cols-2 lg:grid-cols-4">
           {services.map((s, i) => (
             <Reveal key={s.slug} delay={(i % 4) * 70}><ServiceCard service={s} /></Reveal>
           ))}
+        </div>
+        <div className="mt-10 flex flex-col items-start gap-4 rounded-lg border border-navy/10 bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-muted">
+            <strong className="text-navy">Solutions informatiques et digitales :</strong> réalisées par BIG ITI, entité technologique du groupe LBF DISTRIBUTION.
+          </p>
+          <BigItiButton variant="primary" className="shrink-0" />
         </div>
       </Section>
 
@@ -111,7 +119,7 @@ export default function HomePage() {
           <Reveal className="lg:order-2">
             <p className="eyebrow flex items-center gap-2"><UserRound className="size-4" aria-hidden /> Particuliers</p>
             <h2 className="mt-4 text-3xl leading-tight sm:text-[2.6rem]">Des démarches personnelles prises en charge avec soin</h2>
-            <p className="mt-5 leading-relaxed text-muted">Dossiers administratifs, projets personnels, différends du quotidien : nous vous guidons pas à pas, en toute confidentialité, y compris à distance pour la diaspora.</p>
+            <p className="mt-5 leading-relaxed text-muted">Dossiers administratifs, prêt bancaire, mise en relation, projets personnels : nous vous guidons pas à pas, en toute confidentialité, y compris à distance pour la diaspora.</p>
             <ButtonLink href="/services/particuliers" className="mt-8">Solutions particuliers <ArrowRight className="size-4" aria-hidden /></ButtonLink>
           </Reveal>
           <ul className="grid gap-3 sm:grid-cols-2 lg:order-1">
@@ -155,6 +163,8 @@ export default function HomePage() {
       </Section>
 
       <PartnersShowcase />
+
+      <GroupEntities tone="white" />
 
       <Testimonials />
 

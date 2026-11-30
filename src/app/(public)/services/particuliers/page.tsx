@@ -11,7 +11,7 @@ import { servicesFor } from "@/content/services";
 
 export const metadata: Metadata = {
   title: "Assistance aux particuliers",
-  description: "Assistance administrative pour les particuliers à Abidjan et pour la diaspora : dossiers, démarches, projets et règlement amiable.",
+  description: "Assistance administrative pour les particuliers à Abidjan et pour la diaspora : dossiers, démarches, prêt bancaire et mise en relation.",
 };
 
 export default function IndividualsPage() {
@@ -20,7 +20,7 @@ export default function IndividualsPage() {
       <PageHero
         eyebrow="Particuliers"
         title="Vos démarches personnelles, entre de bonnes mains"
-        intro="Nous vous aidons à constituer vos dossiers, à accomplir vos démarches et à trouver des solutions amiables, avec discrétion et pédagogie."
+        intro="Nous vous aidons à constituer vos dossiers, à accomplir vos démarches et à trouver les bons interlocuteurs, avec discrétion et pédagogie."
         crumbs={[{ href: "/services", label: "Services" }, { href: "/services/particuliers", label: "Particuliers" }]}
       >
         <ButtonLink href="/contact?type=accompagnement#formulaire" variant="gold" size="lg">Demander un accompagnement</ButtonLink>

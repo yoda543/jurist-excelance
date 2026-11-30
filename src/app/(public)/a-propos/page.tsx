@@ -4,6 +4,7 @@ import { ComplianceNotice } from "@/components/public/compliance-notice";
 import { Reveal } from "@/components/public/reveal";
 import { CtaBand, PageHero, Section, SectionHeading } from "@/components/public/sections";
 import { Visual } from "@/components/public/visual";
+import { GroupEntities } from "@/components/public/group-entities";
 import { about, approach, organisation, values } from "@/content/company";
 
 export const metadata: Metadata = {
@@ -17,6 +18,7 @@ const anchors = [
   { id: "valeurs", label: "Nos valeurs" },
   { id: "approche", label: "Notre approche" },
   { id: "organisation", label: "Notre organisation" },
+  { id: "nos-entites", label: "Nos entités" },
 ];
 
 export default function AboutPage() {
@@ -108,6 +110,7 @@ export default function AboutPage() {
         <ComplianceNotice className="mt-12" />
       </Section>
 
+      <GroupEntities />
       <CtaBand />
     </>
   );

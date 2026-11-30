@@ -15,3 +15,23 @@ export const images: Record<"hero" | "about" | "entreprises" | "particuliers" | 
   particuliers: { src: null, alt: "Accompagnement d'un particulier dans ses démarches" },
   contact: { src: null, alt: "Accueil de Juris-Excellence" },
 };
+
+/**
+ * Photos des cartes de prestations (facultatives). Tant qu'une valeur est null,
+ * une illustration vectorielle dédiée est affichée.
+ * Ex. : assistance_administrative: "/images/services/assistance.jpg"
+ */
+export const serviceImages: Record<
+  | "assistance_administrative" | "mise_en_relation" | "pret_bancaire" | "coaching"
+  | "solutions_digitales" | "ressources_humaines" | "abonnement_mensuel" | "prestation_carte",
+  string | null
+> = {
+  assistance_administrative: null,
+  mise_en_relation: null,
+  pret_bancaire: null,
+  coaching: null,
+  solutions_digitales: null,
+  ressources_humaines: null,
+  abonnement_mensuel: null,
+  prestation_carte: null,
+};

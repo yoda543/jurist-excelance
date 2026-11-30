@@ -4,6 +4,8 @@ import { z } from "zod";
 import { isSupabaseConfigured } from "@/lib/env";
 import { createClient } from "@/lib/supabase/server";
 import { contactSchema } from "@/lib/validations/contact";
+import { CATEGORY_LABELS } from "@/content/services";
+import { getBigItiDomain } from "@/content/big-iti";
 import type { ActionResult } from "./types";
 
 export async function submitContactAction(input: z.input<typeof contactSchema>): Promise<ActionResult> {
@@ -27,6 +29,9 @@ export async function submitContactAction(input: z.input<typeof contactSchema>):
   }
 
   const d = parsed.data;
+  const isBigIti = d.serviceCategory === "solutions_digitales";
+  const sub = isBigIti && d.bigItiSubcategory ? getBigItiDomain(d.bigItiSubcategory) : undefined;
+  const serviceLabel = CATEGORY_LABELS[d.serviceCategory] + (sub ? ` — ${sub.formLabel}` : "");
   const supabase = await createClient();
   // Pas de .select() : les visiteurs ont le droit d'insérer mais pas de relire (RLS).
   const { error } = await supabase.from("leads").insert({
@@ -35,7 +40,10 @@ export async function submitContactAction(input: z.input<typeof contactSchema>):
     phone: d.phone || null,
     client_type: d.clientType,
     company_name: d.clientType === "entreprise" ? d.companyName || null : null,
-    service_interest: d.serviceInterest,
+    service_interest: serviceLabel,
+    entity: isBigIti ? "big_iti" : "juris_excellence",
+    service_category: d.serviceCategory,
+    big_iti_subcategory: sub?.key ?? null,
     message: d.message,
     request_type: d.requestType,
     preferred_date: d.requestType === "rendez_vous" ? d.preferredDate || null : null,
@@ -52,6 +60,8 @@ export async function submitContactAction(input: z.input<typeof contactSchema>):
     message:
       d.requestType === "rendez_vous"
         ? "Votre demande de rendez-vous a bien été transmise. Nous vous recontacterons pour confirmer le créneau."
-        : "Votre demande a bien été transmise. Un membre de notre équipe vous recontactera.",
+        : isBigIti
+          ? "Votre demande a bien été transmise à BIG ITI, notre entité technologique, qui vous recontactera."
+          : "Votre demande a bien été transmise. Un membre de notre équipe vous recontactera.",
   };
 }

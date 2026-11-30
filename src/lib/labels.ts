@@ -82,12 +82,18 @@ export const USER_STATUS: LabelMap = {
 
 export const SERVICE_TYPE: Record<string, string> = {
   "assistance-administrative": "Assistance administrative",
+  "mise-en-relation": "Mise en relation professionnelle",
+  "dossiers-pret-bancaire": "Dossier de prêt bancaire",
+  "coaching-developpement": "Coaching d'entreprise",
+  "solutions-informatiques-digitales": "Solutions digitales (BIG ITI)",
+  "ressources-humaines": "Ressources humaines",
+  "abonnement-mensuel": "Abonnement mensuel",
+  "prestation-a-la-carte": "Prestation à la carte",
+  // anciennes valeurs (dossiers existants)
   "creation-entreprise": "Création d'entreprise",
   "gestion-documentaire": "Gestion documentaire",
   "dossiers-financement": "Dossiers de financement",
-  "coaching-developpement": "Coaching d'entreprise",
   "negociation-reglement-amiable": "Négociation & amiable",
-  "mise-en-relation": "Mise en relation",
   "suivi-administratif": "Suivi administratif",
   autre: "Autre",
 };
