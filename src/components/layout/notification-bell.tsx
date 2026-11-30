@@ -7,7 +7,7 @@ import { markAllNotificationsReadAction } from "@/actions/notifications";
 import { formatDateTime, cn } from "@/lib/utils";
 import type { Notification } from "@/types/database";
 
-export function NotificationBell({ items }: { items: Pick<Notification, "id" | "title" | "body" | "link" | "read_at" | "created_at">[] }) {
+export function NotificationBell({ items, viewAllHref }: { items: Pick<Notification, "id" | "title" | "body" | "link" | "read_at" | "created_at">[]; viewAllHref: string }) {
   const [open, setOpen] = useState(false);
   const [pending, startTransition] = useTransition();
   const ref = useRef<HTMLDivElement>(null);
@@ -71,6 +71,7 @@ export function NotificationBell({ items }: { items: Pick<Notification, "id" | "
               })}
             </ul>
           )}
+          <Link href={viewAllHref} onClick={() => setOpen(false)} className="block border-t border-navy/10 px-4 py-3 text-center text-sm font-medium text-navy hover:bg-ivory">Voir toutes les notifications</Link>
         </div>
       )}
     </div>

@@ -44,7 +44,7 @@ export const APPOINTMENT_MODE: Record<string, string> = {
   telephone: "Téléphone",
 };
 
-export const QUOTE_STATUS: LabelMap = {
+export const QUOTATION_STATUS: LabelMap = {
   brouillon: { label: "Brouillon", tone: "neutral" },
   envoye: { label: "Envoyé", tone: "info" },
   accepte: { label: "Accepté", tone: "success" },
@@ -141,4 +141,12 @@ export const EXPENSE_CATEGORY: Record<string, string> = {
   informatique: "Informatique",
   communication: "Communication",
   autre: "Autre",
+};
+
+export const REQUEST_STATUS: LabelMap = {
+  nouveau: { label: "Reçue", tone: "gold" },
+  contacte: { label: "En cours de traitement", tone: "info" },
+  qualifie: { label: "En cours de traitement", tone: "info" },
+  converti: { label: "Prise en charge", tone: "success" },
+  perdu: { label: "Clôturée", tone: "neutral" },
 };

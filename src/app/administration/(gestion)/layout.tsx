@@ -13,7 +13,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const notifications = await getRecentNotifications();
 
   return (
-    <DashboardShell zone="admin" role={profile.role} userName={fullName(profile) || profile.email} roleLabel={ROLE_LABELS[profile.role]} topbar={<NotificationBell items={notifications} />}>
+    <DashboardShell zone="admin" role={profile.role} userName={fullName(profile) || profile.email} roleLabel={ROLE_LABELS[profile.role]} topbar={<NotificationBell items={notifications} viewAllHref="/administration/dashboard" />}>
       {children}
     </DashboardShell>
   );

@@ -1,6 +1,6 @@
 # Base de données JURIS-EXCELLENCE
 
-Supabase PostgreSQL · 9 migrations · 22 tables · 2 vues · 86 politiques RLS · 54 déclencheurs.
+Supabase PostgreSQL · 10 migrations · 22 tables · 2 vues · 86 politiques RLS · 54 déclencheurs.
 Toutes les montants sont en **FCFA (XOF)**, sans centimes.
 
 - [1. Mise en place sur Supabase](#1-mise-en-place-sur-supabase)
@@ -85,6 +85,7 @@ select cron.schedule('factures-en-retard', '0 6 * * *', $$select public.mark_ove
 | `20261202000300_rls_policies.sql` | Reconstruction complète de la RLS et du Storage, outil `promote_to_staff` |
 | `20261203000100_request_type_devis.sql` | Type de demande « devis » |
 | `20261203000200_catalogue_entites.sql` | Prospects : entité (JURIS-EXCELLENCE / BIG ITI), catégorie du catalogue, sous-catégorie BIG ITI ; nouveaux types de prestation des dossiers |
+| `20261204000100_espace_client.sql` | Espace client : demandes rattachées au compte (`leads.client_id`, vue `client_requests`), fonctions `respond_to_quotation` et `cancel_my_appointment`, notification de l'équipe lors d'un dépôt de document |
 
 Les migrations sont **incrémentales** : une base déjà initialisée avec les migrations précédentes est mise à niveau sans perte de données (scénario testé).
 
@@ -146,6 +147,7 @@ erDiagram
 
 ### 3.3 Vues
 - **`client_cases`** : les dossiers du client connecté, **sans** observations internes ni affectations. Les clients n'ont aucun accès direct à la table `cases`.
+- **`client_requests`** : les demandes envoyées par le client connecté depuis son espace, sans notes internes ni affectation.
 - **`finance_operations`** : historique unifié des encaissements (montants positifs) et des dépenses (négatifs). La RLS des tables sources s'applique (`security_invoker`).
 
 ### 3.4 Contraintes de validation (extraits)
@@ -221,6 +223,8 @@ Garde-fous complémentaires :
 | `client_owns_case(case)`, `current_client_id()` | Côté client |
 | `can_read_document(case, confidentialité, auteur)` | Lecture d'un document |
 | `can_upload_case_file(client, case)` | Dépôt dans le Storage |
+| `respond_to_quotation(devis, accepter)` | Le client accepte ou refuse un devis « envoyé » et non expiré (notifie l'auteur) |
+| `cancel_my_appointment(rdv, motif)` | Le client annule sa demande ou son rendez-vous à venir (notifie l'intervenant) |
 | `mark_overdue_invoices()` | Passage en retard (tâche planifiée) |
 | `promote_to_staff(email, rôle, fonction, service)` | Création d'un compte employé (éditeur SQL / service_role uniquement) |
 
@@ -255,7 +259,7 @@ L'historique financier est consultable via la vue `finance_operations`.
 
 ## 9. Tests
 
-`supabase/tests/rls_tests.sql` contient **61 vérifications**. Toutes réussissent sur PostgreSQL 16 : isolation entre clients et entre juristes, confidentialité des documents, Storage, finances, comptes suspendus, élévation de privilèges, prospects anonymes, audit, `promote_to_staff`.
+`supabase/tests/rls_tests.sql` contient **61 vérifications** et `supabase/tests/espace_client_tests.sql` **18 vérifications** supplémentaires (à lancer ensuite, sur la même base de test : réponse aux devis, annulation de rendez-vous, demandes, dépôt de documents, isolation entre clients). Toutes réussissent sur PostgreSQL 16 : isolation entre clients et entre juristes, confidentialité des documents, Storage, finances, comptes suspendus, élévation de privilèges, prospects anonymes, audit, `promote_to_staff`.
 
 ⚠ À exécuter **uniquement sur une base locale ou de test** : le script crée des données fictives.
 ```bash

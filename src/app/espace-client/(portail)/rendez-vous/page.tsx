@@ -10,6 +10,7 @@ import { StatusBadge } from "@/components/ui/status-badge";
 import { APPOINTMENT_MODE, APPOINTMENT_STATUS } from "@/lib/labels";
 import { createClient } from "@/lib/supabase/server";
 import { formatDateTime } from "@/lib/utils";
+import { CancelAppointmentButton } from "@/components/client/cancel-appointment";
 
 export const metadata: Metadata = { title: "Rendez-vous" };
 
@@ -34,7 +35,14 @@ export default async function ClientAppointmentsPage() {
                 { key: "date", header: "Date", cell: (r) => <span className="font-medium text-navy">{formatDateTime(r.scheduled_at)}</span> },
                 { key: "subject", header: "Objet", cell: (r) => r.subject },
                 { key: "mode", header: "Modalité", cell: (r) => APPOINTMENT_MODE[r.mode] ?? r.mode },
-                { key: "status", header: "Statut", cell: (r) => <StatusBadge value={r.status} map={APPOINTMENT_STATUS} /> },
+                { key: "status", header: "Statut", cell: (r) => (
+                  <div className="space-y-1">
+                    <StatusBadge value={r.status} map={APPOINTMENT_STATUS} />
+                    {r.status === "demande" && <p className="text-xs text-muted">En attente de confirmation</p>}
+                    {r.status === "confirme" && <p className="text-xs text-success">Confirmé par le cabinet</p>}
+                  </div>
+                ) },
+                { key: "act", header: "", className: "text-right", cell: (r) => (r.status === "demande" || r.status === "confirme") && new Date(r.scheduled_at) > new Date() ? <CancelAppointmentButton appointmentId={r.id} /> : null },
               ]}
             />
           )}

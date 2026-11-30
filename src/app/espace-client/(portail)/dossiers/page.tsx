@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { FolderKanban } from "lucide-react";
+import Link from "next/link";
+import { ChevronRight, FolderKanban } from "lucide-react";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { QueryError } from "@/components/dashboard/query-error";
 import { Card } from "@/components/ui/card";
@@ -29,11 +30,12 @@ export default async function ClientCasesPage() {
             empty={<EmptyState icon={FolderKanban} title="Aucun dossier" description="Lorsque le cabinet ouvrira un dossier pour vous, il apparaîtra ici." />}
             columns={[
               { key: "ref", header: "Référence", cell: (r) => <span className="font-mono text-xs text-navy">{r.reference}</span> },
-              { key: "title", header: "Intitulé", cell: (r) => <span className="font-medium text-navy">{r.title}</span> },
+              { key: "title", header: "Intitulé", cell: (r) => <Link href={`/espace-client/dossiers/${r.id}`} className="font-medium text-navy underline-offset-4 hover:text-gold-700 hover:underline">{r.title}</Link> },
               { key: "cat", header: "Prestation", cell: (r) => SERVICE_TYPE[r.service_type] ?? "—" },
               { key: "status", header: "Statut", cell: (r) => <StatusBadge value={r.status} map={CASE_STATUS} /> },
               { key: "opened", header: "Ouvert le", cell: (r) => formatDate(r.opened_at) },
               { key: "due", header: "Livraison prévue", cell: (r) => formatDate(r.due_date) },
+              { key: "go", header: "", className: "text-right", cell: (r) => <Link href={`/espace-client/dossiers/${r.id}`} className="inline-flex items-center gap-1 text-sm font-medium text-navy hover:text-gold-700">Voir <ChevronRight className="size-4" aria-hidden /></Link> },
             ]}
           />
         )}

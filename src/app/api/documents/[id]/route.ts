@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { isSupabaseConfigured } from "@/lib/env";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -9,6 +10,8 @@ import { createClient } from "@/lib/supabase/server";
 export async function GET(_request: NextRequest, ctx: RouteContext<"/api/documents/[id]">) {
   const { id } = await ctx.params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) return NextResponse.json({ error: "Identifiant invalide" }, { status: 400 });
+
+  if (!isSupabaseConfigured) return NextResponse.json({ error: "Service non configuré" }, { status: 503 });
 
   const supabase = await createClient();
   const {

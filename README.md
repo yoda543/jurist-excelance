@@ -23,6 +23,21 @@ En résumé :
 3. Déclarer `<site>/auth/callback` dans les URLs de redirection.
 4. S'inscrire, puis dans l'éditeur SQL : `select public.promote_to_staff('vous@exemple.ci', 'super_admin', 'Direction');`
 
+## Espace client
+
+| Page | Fonctions |
+|---|---|
+| `/espace-client/dashboard` | Compteurs, reste à payer, dernières mises à jour |
+| `/espace-client/dossiers` et `/dossiers/[id]` | Avancement, suivi chronologique, documents, rendez-vous et factures du dossier, dépôt de fichiers |
+| `/espace-client/documents` | Documents partagés, téléchargement par lien temporaire, dépôt (PDF, images, Word, Excel — 25 Mo max) |
+| `/espace-client/factures`, `/factures/[id]`, `/devis/[id]` | Devis et factures, reste à payer, historique des paiements, acceptation ou refus d'un devis, impression / PDF |
+| `/espace-client/rendez-vous` | Demande, confirmation par le cabinet, annulation |
+| `/espace-client/demandes` | Nouvelle demande (cabinet ou BIG ITI) et suivi |
+| `/espace-client/notifications` | Liste complète, lecture, « tout marquer comme lu » |
+| `/espace-client/mot-de-passe-oublie` | Lien de réinitialisation par e-mail |
+
+Aucun paiement en ligne n'est proposé : le règlement se fait auprès du cabinet. Le client n'accède jamais aux tables internes : il passe par des vues et des fonctions contrôlées (voir `docs/database.md`).
+
 ## Personnaliser le site public
 
 | Quoi | Où |

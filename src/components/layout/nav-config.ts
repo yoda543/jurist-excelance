@@ -1,6 +1,6 @@
 import {
   BarChart3, Building2, CalendarDays, CreditCard, Wallet, FileSignature, FileText, FolderKanban,
-  Handshake, LayoutDashboard, Receipt, Settings, UserCircle, UserPlus, Users, UsersRound,
+  Bell, Handshake, LayoutDashboard, Receipt, Send, Settings, UserCircle, UserPlus, Users, UsersRound,
   type LucideIcon,
 } from "lucide-react";
 import type { AppRole } from "@/types/database";
@@ -17,7 +17,10 @@ export const clientNav: NavSection[] = [
       { href: "/espace-client/dashboard", label: "Tableau de bord", icon: LayoutDashboard },
       { href: "/espace-client/dossiers", label: "Mes dossiers", icon: FolderKanban },
       { href: "/espace-client/documents", label: "Mes documents", icon: FileText },
+      { href: "/espace-client/factures", label: "Devis et factures", icon: Receipt },
       { href: "/espace-client/rendez-vous", label: "Rendez-vous", icon: CalendarDays },
+      { href: "/espace-client/demandes", label: "Mes demandes", icon: Send },
+      { href: "/espace-client/notifications", label: "Notifications", icon: Bell },
       { href: "/espace-client/profil", label: "Mon profil", icon: UserCircle },
     ],
   },

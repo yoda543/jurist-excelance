@@ -13,7 +13,7 @@ export default async function ClientPortalLayout({ children }: { children: React
   const notifications = await getRecentNotifications();
 
   return (
-    <DashboardShell zone="client" role={profile.role} userName={fullName(profile) || profile.email} roleLabel={ROLE_LABELS[profile.role]} topbar={<NotificationBell items={notifications} />}>
+    <DashboardShell zone="client" role={profile.role} userName={fullName(profile) || profile.email} roleLabel={ROLE_LABELS[profile.role]} topbar={<NotificationBell items={notifications} viewAllHref="/espace-client/notifications" />}>
       {children}
     </DashboardShell>
   );

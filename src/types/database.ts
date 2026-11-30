@@ -105,6 +105,8 @@ export type Lead = {
   entity: "juris_excellence" | "big_iti";
   service_category: string | null;
   big_iti_subcategory: string | null;
+  /** Client connecté à l'origine de la demande (espace client) */
+  client_id: Uuid | null;
   preferred_date: string | null;
   preferred_mode: AppointmentMode | null;
   status: LeadStatus;
@@ -287,6 +289,9 @@ export type Expense = {
 /** Vue : dossiers du client connecté, sans données internes */
 export type ClientCase = Pick<Case, "id" | "reference" | "title" | "description" | "service_type" | "status" | "priority" | "opened_at" | "due_date" | "closed_at" | "updated_at">;
 
+/** Vue : demandes envoyées par le client connecté (sans données internes) */
+export type ClientRequest = Pick<Lead, "id" | "request_type" | "entity" | "service_category" | "big_iti_subcategory" | "service_interest" | "message" | "preferred_date" | "preferred_mode" | "status" | "created_at">;
+
 /** Vue : historique des opérations financières (encaissements positifs, dépenses négatives) */
 export type FinanceOperation = {
   id: Uuid;
@@ -413,6 +418,7 @@ export type Database = {
     Views: {
       client_cases: { Row: ClientCase; Relationships: [] };
       finance_operations: { Row: FinanceOperation; Relationships: [] };
+      client_requests: { Row: ClientRequest; Relationships: [] };
     };
     Functions: {
       current_app_role: { Args: Record<string, never>; Returns: AppRole | null };
@@ -424,6 +430,8 @@ export type Database = {
       is_case_team: { Args: { p_case: string }; Returns: boolean };
       is_case_manager: { Args: { p_case: string }; Returns: boolean };
       can_access_client: { Args: { p_client: string }; Returns: boolean };
+      respond_to_quotation: { Args: { p_quotation: string; p_accept: boolean }; Returns: QuotationStatus };
+      cancel_my_appointment: { Args: { p_appointment: string; p_reason?: string | null }; Returns: undefined };
     };
     Enums: {
       app_role: AppRole;

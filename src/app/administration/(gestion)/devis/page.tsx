@@ -8,7 +8,7 @@ import { DataTable } from "@/components/ui/data-table";
 import { EmptyState } from "@/components/ui/feedback";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { getClientNames } from "@/lib/data/lookups";
-import { QUOTE_STATUS } from "@/lib/labels";
+import { QUOTATION_STATUS } from "@/lib/labels";
 import { createClient } from "@/lib/supabase/server";
 import { formatCurrency, formatDate } from "@/lib/utils";
 
@@ -38,7 +38,7 @@ export default async function QuotesPage() {
               { key: "date", header: "Émis le", cell: (r) => formatDate(r.issue_date) },
               { key: "valid", header: "Valable jusqu'au", cell: (r) => formatDate(r.valid_until) },
               { key: "total", header: "Montant TTC", className: "text-right", cell: (r) => <span className="font-medium tabular-nums">{formatCurrency(r.total)}</span> },
-              { key: "status", header: "Statut", cell: (r) => <StatusBadge value={r.status} map={QUOTE_STATUS} /> },
+              { key: "status", header: "Statut", cell: (r) => <StatusBadge value={r.status} map={QUOTATION_STATUS} /> },
             ]}
           />
         )}

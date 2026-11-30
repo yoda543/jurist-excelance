@@ -15,3 +15,11 @@ export async function markAllNotificationsReadAction() {
     .is("read_at", null);
   revalidatePath("/", "layout");
 }
+
+export async function markNotificationReadAction(id: string) {
+  const profile = await getCurrentProfile();
+  if (!profile || !/^[0-9a-f-]{36}$/i.test(id)) return;
+  const supabase = await createClient();
+  await supabase.from("notifications").update({ read_at: new Date().toISOString() }).eq("id", id).is("read_at", null);
+  revalidatePath("/", "layout");
+}

@@ -7,7 +7,7 @@ import { Card, CardBody, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/feedback";
 import { getCurrentProfile } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
-import { formatDateTime } from "@/lib/utils";
+import { formatCurrency, formatDateTime } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Tableau de bord" };
 
@@ -17,13 +17,16 @@ export default async function ClientDashboard() {
   const nowIso = new Date().toISOString();
 
   // La RLS limite automatiquement chaque requête aux données du client connecté.
-  const [cases, docs, appts, invoices, updates] = await Promise.all([
+  const [cases, docs, appts, invoices, quotes, updates] = await Promise.all([
     supabase.from("client_cases").select("id", { count: "exact", head: true }).in("status", ["ouvert", "en_cours", "en_attente"]),
     supabase.from("case_documents").select("id", { count: "exact", head: true }),
     supabase.from("appointments").select("id", { count: "exact", head: true }).gte("scheduled_at", nowIso).in("status", ["demande", "confirme"]),
-    supabase.from("invoices").select("id", { count: "exact", head: true }).in("status", ["emise", "partiellement_payee", "en_retard"]),
+    supabase.from("invoices").select("total, amount_paid").in("status", ["emise", "partiellement_payee", "en_retard"]),
+    supabase.from("quotations").select("id", { count: "exact", head: true }).eq("status", "envoye"),
     supabase.from("case_updates").select("id, content, created_at, case_id").order("created_at", { ascending: false }).limit(5),
   ]);
+
+  const toPay = (invoices.data ?? []).reduce((s, i) => s + (Number(i.total) - Number(i.amount_paid)), 0);
 
   return (
     <>
@@ -32,7 +35,7 @@ export default async function ClientDashboard() {
         <StatCard label="Dossiers en cours" value={cases.count ?? 0} icon={FolderKanban} href="/espace-client/dossiers" />
         <StatCard label="Documents disponibles" value={docs.count ?? 0} icon={FileText} href="/espace-client/documents" />
         <StatCard label="Rendez-vous à venir" value={appts.count ?? 0} icon={CalendarDays} href="/espace-client/rendez-vous" />
-        <StatCard label="Factures en attente" value={invoices.count ?? 0} icon={Receipt} />
+        <StatCard label="Reste à payer" value={formatCurrency(toPay)} icon={Receipt} href="/espace-client/factures" hint={(quotes.count ?? 0) > 0 ? `${quotes.count} devis à examiner` : undefined} />
       </div>
       <Card className="mt-8">
         <CardHeader><CardTitle>Dernières mises à jour de vos dossiers</CardTitle></CardHeader>

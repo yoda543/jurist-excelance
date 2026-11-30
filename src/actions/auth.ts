@@ -6,6 +6,7 @@ import { env, isSupabaseConfigured, SUPABASE_NOT_CONFIGURED_MESSAGE } from "@/li
 import { createClient } from "@/lib/supabase/server";
 import { homeForRole, isStaffRole } from "@/lib/auth/roles";
 import { loginSchema, signupSchema } from "@/lib/validations/auth";
+import { forgotPasswordSchema } from "@/lib/validations/client";
 import { safeRedirectPath } from "@/lib/utils";
 import type { ActionResult } from "./types";
 
@@ -102,4 +103,23 @@ export async function signOutAction(formData: FormData) {
     await supabase.auth.signOut();
   }
   redirect(scope === "admin" ? "/administration/connexion" : "/espace-client/connexion");
+}
+
+/** Envoi du lien de réinitialisation. Réponse identique que le compte existe ou non. */
+export async function requestPasswordResetAction(input: z.input<typeof forgotPasswordSchema>): Promise<ActionResult> {
+  if (!isSupabaseConfigured) return { ok: false, message: SUPABASE_NOT_CONFIGURED_MESSAGE };
+  const parsed = forgotPasswordSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, message: "Adresse e-mail invalide.", fieldErrors: z.flattenError(parsed.error).fieldErrors };
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(parsed.data.email, {
+    redirectTo: `${env.siteUrl}/auth/callback?next=/espace-client/nouveau-mot-de-passe`,
+  });
+  if (error && /rate|too many/i.test(error.message)) {
+    return { ok: false, message: "Trop de tentatives. Veuillez patienter quelques minutes." };
+  }
+  return {
+    ok: true,
+    message: "Si un compte existe pour cette adresse, un e-mail contenant un lien de réinitialisation vient d'être envoyé.",
+  };
 }

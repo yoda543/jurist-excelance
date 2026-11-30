@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { env, isSupabaseConfigured } from "@/lib/env";
 
-const CLIENT_PUBLIC = ["/espace-client/connexion", "/espace-client/inscription"];
+const CLIENT_PUBLIC = ["/espace-client/connexion", "/espace-client/inscription", "/espace-client/mot-de-passe-oublie"];
 const ADMIN_PUBLIC = ["/administration/connexion"];
 
 function isProtected(pathname: string) {
