@@ -25,7 +25,7 @@ export function GroupEntities({ tone = "navy" }: { tone?: "navy" | "white" }) {
   return (
     <Section tone={dark ? "navy" : "white"} id="nos-entites">
       <SectionHeading light={dark} eyebrow="Nos entités" title="Un groupe, des expertises complémentaires" align="center"
-        intro="JURIS-EXCELLENCE et BIG ITI font partie du groupe LBF DISTRIBUTION. Chaque entité propose ses propres offres et répond de ses prestations." />
+        intro="JURIS-EXCELLENCE et BIG ITI font partie du groupe LBF DISTRIBUTION. Chaque entité propose ses propres offres." />
       <Reveal className="mx-auto mt-14 max-w-3xl">
         <div className={cn("flex flex-col items-center gap-6 rounded-lg border p-8 text-center sm:flex-row sm:text-left", dark ? "border-gold/30 bg-ivory/[0.03]" : "border-navy/10 bg-ivory")}>
           <EntityMark k="lbf" />

@@ -32,7 +32,7 @@ export default function GroupPage() {
       <GroupEntities tone="white" />
 
       <Section>
-        <SectionHeading eyebrow="Deux entités, deux offres" title="Qui fait quoi ?" intro="Chaque entité répond de ses propres prestations. Vous choisissez la catégorie de votre demande, elle est transmise à l'entité compétente." />
+        <SectionHeading eyebrow="Deux entités, deux offres" title="Deux offres, un seul groupe" intro="Vous choisissez la catégorie de votre demande." />
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           <Reveal className="rounded-lg border border-navy/10 bg-white p-8">
             <p className="eyebrow">JURIS-EXCELLENCE</p>
@@ -55,9 +55,6 @@ export default function GroupPage() {
             </div>
           </Reveal>
         </div>
-        <p className="mt-8 max-w-3xl text-sm leading-relaxed text-muted">
-          JURIS-EXCELLENCE ne réalise pas directement les prestations technologiques : elles sont assurées par BIG ITI, sous sa propre responsabilité. Réciproquement, BIG ITI n&apos;intervient pas dans l&apos;assistance administrative de JURIS-EXCELLENCE.
-        </p>
       </Section>
       <Section tone="white" className="!py-12">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">

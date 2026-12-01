@@ -46,7 +46,7 @@ export function BigItiDomains({ withRequestLinks = true }: { withRequestLinks?: 
 export function BigItiNotice({ className }: { className?: string }) {
   return (
     <p className={cn("rounded-md border border-navy/10 bg-ivory p-4 text-sm leading-relaxed text-muted", className)}>
-      <strong className="text-navy">BIG ITI</strong> est l&apos;entité technologique du groupe <strong className="text-navy">LBF DISTRIBUTION</strong>. Elle réalise ses propres prestations technologiques et en assume l&apos;entière responsabilité ; JURIS-EXCELLENCE vous oriente et transmet votre demande.
+      <strong className="text-navy">BIG ITI</strong> est l&apos;entité technologique du groupe <strong className="text-navy">LBF DISTRIBUTION</strong>.
     </p>
   );
 }
@@ -86,7 +86,7 @@ export function BigItiExpertise({ id = "big-iti" }: { id?: string }) {
         <div className="mt-12 flex flex-col items-center gap-4">
           <BigItiButton />
           <p className="max-w-2xl text-center text-xs leading-relaxed text-ivory/70">
-            BIG ITI est l&apos;entité technologique du groupe LBF DISTRIBUTION ; elle réalise ses propres prestations et en assume la responsabilité.
+            BIG ITI est l&apos;entité technologique du groupe LBF DISTRIBUTION.
           </p>
         </div>
       </div>

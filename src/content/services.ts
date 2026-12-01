@@ -217,7 +217,7 @@ export const services: Service[] = [
       { title: "Proposition", text: "BIG ITI vous adresse une proposition technique et un devis." },
     ],
     cta: DEVIS,
-    scopeNote: "Ces prestations sont réalisées par BIG ITI, entité technologique du groupe LBF DISTRIBUTION, qui en assume l'entière responsabilité. JURIS-EXCELLENCE oriente et transmet votre demande.",
+    scopeNote: "BIG ITI est l'entité technologique du groupe LBF DISTRIBUTION.",
   },
   {
     slug: "ressources-humaines",
