@@ -1,7 +1,9 @@
 # Base de données JURIS-EXCELLENCE
 
-Supabase PostgreSQL · 11 migrations · 22 tables · 2 vues · 86 politiques RLS · 54 déclencheurs.
-Toutes les montants sont en **FCFA (XOF)**, sans centimes.
+Supabase PostgreSQL · 12 migrations · 22 tables · 2 vues · 86 politiques RLS · 54 déclencheurs.
+Tous les montants sont en **FCFA (XOF)**, sans centimes.
+
+> Mise en production : suivre le guide pas à pas [supabase-setup.md](supabase-setup.md).
 
 - [1. Mise en place sur Supabase](#1-mise-en-place-sur-supabase)
 - [2. Migrations](#2-migrations)
@@ -15,6 +17,8 @@ Toutes les montants sont en **FCFA (XOF)**, sans centimes.
 - [10. Correspondance avec le cahier des charges](#10-correspondance-avec-le-cahier-des-charges)
 
 ---
+
+> Guide de production à jour : voir [supabase-setup.md](supabase-setup.md).
 
 ## 1. Mise en place sur Supabase
 
