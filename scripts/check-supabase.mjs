@@ -48,7 +48,7 @@ try {
   const t = await get("/rest/v1/testimonials?select=id&limit=1", pub);
   t.status === 200 ? ok("API REST + migrations : table testimonials lisible (anon)") : ko(`REST testimonials : HTTP ${t.status} (${t.body.slice(0, 120)})`);
   const c = await get("/rest/v1/clients?select=id&limit=1", pub);
-  c.status === 200 && c.body === "[]" ? ok("RLS : clients invisible pour anon") : ko(`RLS clients : HTTP ${c.status} — attendu [] ou refus`);
+  (c.status === 200 && c.body === "[]") || c.status === 401 || c.status === 403 ? ok("RLS : clients inaccessible pour anon (refusé)") : ko(`RLS clients : HTTP ${c.status} — des données seraient exposées : ${c.body.slice(0, 80)}`);
   const l = await get("/rest/v1/leads?select=id&limit=1", pub);
   l.body === "[]" || l.status === 401 || l.status === 403 ? ok("RLS : leads non lisibles par anon") : ko(`leads lisibles par anon : ${l.body.slice(0, 80)}`);
   if (secret) {
