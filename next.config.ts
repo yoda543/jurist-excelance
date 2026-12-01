@@ -1,10 +1,18 @@
 import type { NextConfig } from "next";
 
+// Rappel à la compilation : sans domaine définitif, les URL canoniques et le plan du site pointent vers localhost.
+if (process.env.NODE_ENV === "production" && !process.env.NEXT_PUBLIC_SITE_URL) {
+  console.warn("\n⚠  NEXT_PUBLIC_SITE_URL n'est pas défini : renseignez le domaine définitif avant la mise en ligne (SEO, partages, plan du site).\n");
+}
+
 const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  // Force HTTPS pendant 2 ans (ignoré par les navigateurs en HTTP local)
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+  { key: "X-DNS-Prefetch-Control", value: "on" },
 ];
 
 const nextConfig: NextConfig = {

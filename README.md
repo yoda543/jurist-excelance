@@ -55,6 +55,13 @@ Aucun paiement en ligne n'est proposé : le règlement se fait auprès du cabine
 
 Un témoignage ne peut être publié que si la date de consentement de son auteur est renseignée (contrainte en base).
 
+## Référencement (SEO) et mise en ligne
+
+- `NEXT_PUBLIC_SITE_URL` **doit contenir le domaine définitif** : il sert aux URL canoniques, au `sitemap.xml` et aux partages.
+- `/sitemap.xml` et `/robots.txt` sont générés automatiquement (zones privées exclues, articles publiés inclus).
+- Données structurées (organisation locale Abidjan / Côte d'Ivoire, services, fil d'Ariane) et image de partage `public/og-image.png`.
+- Rapport d'audit complet, éléments à configurer et test de fumée : **[docs/audit.md](docs/audit.md)**.
+
 ## Rôles
 
 | Rôle | Accès |
@@ -90,4 +97,4 @@ supabase/migrations/          Schéma, RLS, triggers, Storage
 
 ## Scripts
 
-`npm run dev` · `npm run build` · `npm start` · `npm run lint` · `npm run typecheck`
+`npm run dev` · `npm run build` · `npm start` · `npm run lint` · `npm run typecheck` — tests SQL : `supabase/tests/run-all.sh` (voir `docs/audit.md`)

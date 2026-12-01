@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, Newspaper } from "lucide-react";
 import { EmptyState } from "@/components/ui/feedback";
@@ -6,7 +7,11 @@ import { PageHero, Section } from "@/components/public/sections";
 import { createPublicClient } from "@/lib/supabase/public";
 import { formatDate } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Actualités" };
+export const metadata: Metadata = pageMetadata({
+  title: "Actualités et informations pratiques",
+  description: "Informations utiles, évolutions réglementaires et conseils pratiques publiés par JURIS-EXCELLENCE pour les entreprises et particuliers en Côte d'Ivoire.",
+  path: "/actualites",
+});
 export const revalidate = 300;
 
 async function getArticles() {

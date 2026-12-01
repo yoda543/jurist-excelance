@@ -34,7 +34,7 @@ export default async function ClientInvoicesPage() {
       <Card className="mb-8">
         <CardHeader><CardTitle>Devis</CardTitle></CardHeader>
         {quotations.error ? <QueryError what="vos devis" /> : (
-          <DataTable rows={quotations.data ?? []} empty={<EmptyState icon={Receipt} title="Aucun devis" description="Les devis que nous vous adressons apparaîtront ici." />}
+          <DataTable label="Devis" rows={quotations.data ?? []} empty={<EmptyState icon={Receipt} title="Aucun devis" description="Les devis que nous vous adressons apparaîtront ici." />}
             columns={[
               { key: "n", header: "Numéro", cell: (r) => <span className="font-mono text-xs text-navy">{r.number}</span> },
               { key: "d", header: "Émis le", cell: (r) => formatDate(r.issue_date) },
@@ -49,7 +49,7 @@ export default async function ClientInvoicesPage() {
       <Card>
         <CardHeader><CardTitle>Factures</CardTitle></CardHeader>
         {invoices.error ? <QueryError what="vos factures" /> : (
-          <DataTable rows={invoices.data ?? []} empty={<EmptyState icon={Receipt} title="Aucune facture" description="Vos factures apparaîtront ici dès leur émission." />}
+          <DataTable label="Factures" rows={invoices.data ?? []} empty={<EmptyState icon={Receipt} title="Aucune facture" description="Vos factures apparaîtront ici dès leur émission." />}
             columns={[
               { key: "n", header: "Numéro", cell: (r) => <span className="font-mono text-xs text-navy">{r.number}</span> },
               { key: "d", header: "Émise le", cell: (r) => formatDate(r.issue_date) },

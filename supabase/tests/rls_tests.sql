@@ -130,7 +130,7 @@ select t('C2 ne voit aucun fichier', (select count(*) from storage.objects) = 0)
 reset request.jwt.claim.sub; set role anon;
 insert into leads (full_name, email, message, request_type) values ('Visiteur', 'v@x.ci', 'Bonjour, je souhaite un accompagnement.', 'accompagnement');
 select expect_error('anonyme : prospect pré-qualifié refusé', $$insert into leads (full_name, email, message, status) values ('X Y','x@y.ci','message suffisant','converti')$$);
-select t('anonyme ne relit pas les prospects', (select count(*) from leads) = 0);
+select expect_error('anonyme : lecture des prospects refusée (aucun droit)', $$select count(*) from leads$$);
 set role authenticated; set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000c1';
 select t('assistant (accueil) voit le prospect', (select count(*) from leads) = 1);
 

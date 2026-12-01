@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { publicNav, site } from "@/lib/site";
+import { footerNav, site } from "@/lib/site";
 import { services } from "@/content/services";
 import { ContactChannels } from "@/components/public/contact-channels";
 import { COMPLIANCE_TEXT } from "@/content/company";
@@ -25,7 +25,7 @@ export function SiteFooter() {
         <div className="lg:col-span-2">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">Navigation</p>
           <ul className="mt-5 space-y-2.5 text-sm">
-            {publicNav.map((item) => (
+            {footerNav.map((item) => (
               <li key={item.href}><Link href={item.href} className="transition-colors hover:text-gold">{item.label}</Link></li>
             ))}
           </ul>
@@ -45,8 +45,8 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-ivory/10">
         <div className="container-page py-6">
-          <p className="max-w-4xl text-xs leading-relaxed text-ivory/45">{COMPLIANCE_TEXT}</p>
-          <div className="mt-5 flex flex-col gap-2 text-xs text-ivory/45 sm:flex-row sm:justify-between">
+          <p className="max-w-4xl text-xs leading-relaxed text-ivory/70">{COMPLIANCE_TEXT}</p>
+          <div className="mt-5 flex flex-col gap-2 text-xs text-ivory/70 sm:flex-row sm:justify-between">
             <p>© {new Date().getFullYear()} {site.legalName} · {site.city}, {site.country}</p>
             <div className="flex gap-5">
               <Link href="/espace-client/connexion" className="hover:text-ivory/80">Espace client</Link>

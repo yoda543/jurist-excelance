@@ -3,7 +3,6 @@
 -- Migration 001 : types, tables, index, triggers techniques
 -- =============================================================================
 
-create extension if not exists pgcrypto;
 
 -- -----------------------------------------------------------------------------
 -- Types énumérés

@@ -111,6 +111,7 @@ export async function submitClientRequestAction(input: z.input<typeof clientRequ
     client_id: client.id,
   });
   if (error) {
+    if (error.code === "P0001") return { ok: false, message: error.message };
     console.error("[demande client] insertion échouée", error.code, error.message);
     return { ok: false, message: "Votre demande n'a pas pu être enregistrée. Veuillez réessayer." };
   }

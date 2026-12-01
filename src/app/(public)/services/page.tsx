@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, Building2, Check, UserRound } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
@@ -10,12 +11,13 @@ import { CtaBand, PageHero, Section, SectionHeading } from "@/components/public/
 import { ServiceCard } from "@/components/public/service-card";
 import { ServiceIllustration } from "@/components/public/service-illustration";
 import { approach } from "@/content/company";
-import { domains, formulas } from "@/content/services";
+import { domains, formulas, requestHref } from "@/content/services";
 
-export const metadata: Metadata = {
-  title: "Nos offres et services",
-  description: "Assistance administrative, mise en relation, dossiers de prêt bancaire, coaching d'entreprise, solutions digitales avec BIG ITI, ressources humaines, abonnement mensuel et prestations à la carte.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Nos offres et services à Abidjan",
+  description: "6 domaines et 2 formules : assistance administrative, mise en relation, prêt bancaire, coaching, solutions digitales BIG ITI, RH, abonnement mensuel.",
+  path: "/services",
+});
 
 const anchors = [
   { id: "domaines", label: "Domaines de prestations" },
@@ -33,7 +35,7 @@ export default function ServicesPage() {
         intro="Un accompagnement administratif, professionnel et organisationnel complet, complété par les solutions technologiques de BIG ITI."
         crumbs={[{ href: "/services", label: "Services" }]}
       >
-        <ButtonLink href="/contact?type=devis#formulaire" variant="gold" size="lg">Demander un devis</ButtonLink>
+        <ButtonLink href="/demande-de-devis" variant="gold" size="lg">Demander un devis</ButtonLink>
         <ButtonLink href="#domaines" variant="light" size="lg">Parcourir les offres</ButtonLink>
       </PageHero>
 
@@ -78,7 +80,7 @@ export default function ServicesPage() {
                   {f.included.map((a) => <li key={a} className="flex gap-2.5 text-sm text-ivory/85"><Check className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />{a}</li>)}
                 </ul>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <ButtonLink href={`/contact?type=${f.cta.type}&service=${f.slug}#formulaire`} variant="gold" className="uppercase tracking-wide">{f.cta.label}</ButtonLink>
+                  <ButtonLink href={requestHref(f.cta.type, f.slug)} variant="gold" className="h-auto min-h-12 whitespace-normal py-3 text-center uppercase tracking-wide">{f.cta.label}</ButtonLink>
                   <ButtonLink href={`/services/${f.slug}`} variant="light">En savoir plus</ButtonLink>
                 </div>
               </div>

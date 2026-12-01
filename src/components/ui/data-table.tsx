@@ -9,16 +9,16 @@ export type Column<T> = {
 };
 
 /** Tableau responsive : défilement horizontal maîtrisé sur mobile. */
-export function DataTable<T extends { id: string | number }>({ columns, rows, empty }: { columns: Column<T>[]; rows: T[]; empty: ReactNode }) {
+export function DataTable<T extends { id: string | number }>({ columns, rows, empty, label = "Tableau" }: { columns: Column<T>[]; rows: T[]; empty: ReactNode; label?: string }) {
   if (rows.length === 0) return <>{empty}</>;
   return (
-    <div className="overflow-x-auto">
+    <div className="relative overflow-x-auto" role="region" aria-label={`${label} (défilement horizontal possible)`} tabIndex={0}>
       <table className="w-full min-w-[640px] text-left text-sm">
         <thead>
           <tr className="border-b border-navy/10 bg-ivory/60">
             {columns.map((c) => (
               <th key={c.key} scope="col" className={cn("px-5 py-3 text-xs font-semibold uppercase tracking-wider text-muted", c.className)}>
-                {c.header}
+                {c.header || <span className="sr-only">Actions</span>}
               </th>
             ))}
           </tr>

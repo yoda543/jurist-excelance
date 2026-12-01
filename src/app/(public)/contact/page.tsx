@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { redirect } from "next/navigation";
 import { CalendarDays, Clock, FileText } from "lucide-react";
 import { ContactForm } from "@/components/forms/contact-form";
 import { ComplianceNotice } from "@/components/public/compliance-notice";
 import { ContactChannels } from "@/components/public/contact-channels";
+import { MapEmbed } from "@/components/public/map-embed";
 import { PageHero, Section } from "@/components/public/sections";
 import { getService } from "@/content/services";
 import { getBigItiDomain } from "@/content/big-iti";
@@ -10,10 +13,11 @@ import { site, whatsappUrl } from "@/lib/site";
 import { ButtonLink } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/public/whatsapp-icon";
 
-export const metadata: Metadata = {
-  title: "Contact & rendez-vous",
+export const metadata: Metadata = pageMetadata({
+  title: "Contact et rendez-vous à Abidjan",
   description: "Contactez JURIS-EXCELLENCE CONSEIL & ASSISTANCE à Abidjan : formulaire, téléphone, WhatsApp, e-mail et demande de rendez-vous.",
-};
+  path: "/contact",
+});
 
 const TYPES = { information: "information", devis: "devis", accompagnement: "accompagnement", "rendez-vous": "rendez_vous" } as const;
 
@@ -21,6 +25,11 @@ export default async function ContactPage(props: PageProps<"/contact">) {
   const sp = await props.searchParams;
   const typeParam = typeof sp.type === "string" ? sp.type : "";
   const defaultType = TYPES[typeParam as keyof typeof TYPES] ?? "information";
+  if (defaultType === "devis") {
+    const q = new URLSearchParams();
+    for (const k of ["service", "domaine"]) if (typeof sp[k] === "string") q.set(k, sp[k] as string);
+    redirect(`/demande-de-devis${q.size ? `?${q}` : ""}`);
+  }
   const service = typeof sp.service === "string" ? getService(sp.service) : undefined;
   const subdomain = service?.entity === "big_iti" && typeof sp.domaine === "string" ? getBigItiDomain(sp.domaine) : undefined;
   const wa = whatsappUrl(service ? `Bonjour, je souhaite un accompagnement pour : ${service.title}.` : undefined);
@@ -29,7 +38,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
     <>
       <PageHero
         eyebrow="Contact"
-        title={defaultType === "rendez_vous" ? "Demander un rendez-vous" : defaultType === "devis" ? "Demander un devis" : "Parlons de votre situation"}
+        title={defaultType === "rendez_vous" ? "Demander un rendez-vous" : "Parlons de votre situation"}
         intro="Votre demande est transmise directement à notre équipe, qui vous recontacte dans les meilleurs délais."
         crumbs={[{ href: "/contact", label: "Contact" }]}
       />
@@ -79,13 +88,7 @@ export default async function ContactPage(props: PageProps<"/contact">) {
             </p>
           </div>
           <div className="overflow-hidden rounded-lg border border-navy/10 lg:col-span-8">
-            <iframe
-              title="Carte d'Abidjan"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=-4.10%2C5.28%2C-3.90%2C5.42&layer=mapnik"
-              className="h-80 w-full grayscale-[35%]"
-              loading="lazy"
-              referrerPolicy="no-referrer"
-            />
+            <MapEmbed title="Carte d'Abidjan" src="https://www.openstreetmap.org/export/embed.html?bbox=-4.10%2C5.28%2C-3.90%2C5.42&layer=mapnik" />
           </div>
         </div>
       </section>

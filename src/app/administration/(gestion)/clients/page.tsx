@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Users } from "lucide-react";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { QueryError } from "@/components/dashboard/query-error";
@@ -32,7 +33,7 @@ export default async function ClientsPage() {
             rows={data ?? []}
             empty={<EmptyState icon={Users} title="Aucun client" description="Les clients inscrits depuis l'espace client apparaissent automatiquement ici." />}
             columns={[
-              { key: "name", header: "Client", cell: (r) => <div><p className="font-medium text-navy">{clientDisplayName(r)}</p><p className="text-xs text-muted">{r.email ?? "—"}</p></div> },
+              { key: "name", header: "Client", cell: (r) => <div><Link href={`/administration/clients/${r.id}`} className="font-medium text-navy underline-offset-4 hover:text-gold-700 hover:underline">{clientDisplayName(r)}</Link><p className="text-xs text-muted">{r.email ?? "—"}</p></div> },
               { key: "type", header: "Type", cell: (r) => CLIENT_TYPE[r.type] },
               { key: "phone", header: "Téléphone", cell: (r) => r.phone ?? "—" },
               { key: "city", header: "Ville", cell: (r) => r.city ?? "—" },
@@ -43,7 +44,7 @@ export default async function ClientsPage() {
           />
         )}
       </Card>
-      <NextStepNote>Création manuelle, fiche détaillée et modification des clients : prévues à l&apos;étape « Gestion des clients ».</NextStepNote>
+      <NextStepNote>Création manuelle et modification des fiches clients : prévues à l&apos;étape « Gestion des clients ».</NextStepNote>
     </>
   );
 }

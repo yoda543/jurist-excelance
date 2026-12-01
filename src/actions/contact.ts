@@ -1,6 +1,8 @@
 "use server";
 
+import { headers } from "next/headers";
 import { z } from "zod";
+import { rateLimit } from "@/lib/rate-limit";
 import { isSupabaseConfigured } from "@/lib/env";
 import { createClient } from "@/lib/supabase/server";
 import { contactSchema } from "@/lib/validations/contact";
@@ -28,6 +30,13 @@ export async function submitContactAction(input: z.input<typeof contactSchema>):
     };
   }
 
+  // Première barrière : 5 envois / 10 min par adresse IP (la base applique en plus ses propres limites)
+  const h = await headers();
+  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "inconnue";
+  if (!rateLimit(`contact:${ip}`, { limit: 5, windowMs: 10 * 60_000 }).ok) {
+    return { ok: false, message: "Trop de tentatives. Veuillez patienter quelques minutes avant de renvoyer votre demande." };
+  }
+
   const d = parsed.data;
   const isBigIti = d.serviceCategory === "solutions_digitales";
   const sub = isBigIti && d.bigItiSubcategory ? getBigItiDomain(d.bigItiSubcategory) : undefined;
@@ -51,6 +60,8 @@ export async function submitContactAction(input: z.input<typeof contactSchema>):
   });
 
   if (error) {
+    // P0001 : limites anti-abus de la base (doublon, trop de demandes) — message déjà rédigé pour l'utilisateur
+    if (error.code === "P0001") return { ok: false, message: error.message };
     console.error("[contact] insertion prospect échouée", error.code, error.message);
     return { ok: false, message: "Votre demande n'a pas pu être enregistrée. Veuillez réessayer." };
   }

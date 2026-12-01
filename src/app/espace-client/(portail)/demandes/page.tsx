@@ -26,7 +26,7 @@ export default async function ClientRequestsPage() {
     <>
       <PageHeader title="Mes demandes" description="Envoyez une nouvelle demande au cabinet ou à BIG ITI et suivez son traitement." />
       <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_400px]">
-        <Card>
+        <Card className="min-w-0">
           <CardHeader><CardTitle>Demandes envoyées</CardTitle></CardHeader>
           {error ? <QueryError what="vos demandes" /> : (
             <DataTable rows={data ?? []} empty={<EmptyState icon={Send} title="Aucune demande" description="Utilisez le formulaire pour envoyer votre première demande." />}

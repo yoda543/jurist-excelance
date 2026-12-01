@@ -31,12 +31,12 @@ export function NotificationBell({ items, viewAllHref }: { items: Pick<Notificat
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        aria-label={unread ? `Notifications (${unread} non lues)` : "Notifications"}
+        aria-label={unread ? `${unread > 9 ? "9+" : unread} notification${unread > 1 ? "s" : ""} non lue${unread > 1 ? "s" : ""}` : "Notifications"}
         className="relative grid size-10 place-items-center rounded-md text-navy hover:bg-navy/5"
       >
         <Bell className="size-5" aria-hidden />
         {unread > 0 && (
-          <span className="absolute right-1.5 top-1.5 grid min-w-4 place-items-center rounded-full bg-gold px-1 text-[0.6rem] font-bold leading-4 text-navy">
+          <span aria-hidden className="absolute right-1.5 top-1.5 grid min-w-4 place-items-center rounded-full bg-gold px-1 text-xs font-bold leading-4 text-navy">
             {unread > 9 ? "9+" : unread}
           </span>
         )}
@@ -60,7 +60,7 @@ export function NotificationBell({ items, viewAllHref }: { items: Pick<Notificat
                   <div className={cn("px-4 py-3", !n.read_at && "bg-gold-50/60")}>
                     <p className="text-sm font-medium text-navy">{n.title}</p>
                     {n.body && <p className="mt-0.5 line-clamp-2 text-xs text-muted">{n.body}</p>}
-                    <p className="mt-1 text-[0.7rem] text-muted">{formatDateTime(n.created_at)}</p>
+                    <p className="mt-1 text-xs text-muted">{formatDateTime(n.created_at)}</p>
                   </div>
                 );
                 return (

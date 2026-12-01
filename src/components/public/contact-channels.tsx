@@ -30,7 +30,7 @@ export function ContactChannels({ tone = "light", withAppointment = false, class
               <c.icon className="size-[18px]" />
             </span>
             <span>
-              <span className={cn("block text-xs font-semibold uppercase tracking-wider", dark ? "text-ivory/50" : "text-muted")}>{c.label}</span>
+              <span className={cn("block text-xs font-semibold uppercase tracking-wider", dark ? "text-ivory/70" : "text-muted")}>{c.label}</span>
               <span className={cn("mt-0.5 block", dark ? "text-ivory" : "text-navy")}>{c.value}</span>
             </span>
           </>
@@ -54,7 +54,7 @@ export function ContactChannels({ tone = "light", withAppointment = false, class
               <CalendarDays className="size-[18px]" />
             </span>
             <span>
-              <span className={cn("block text-xs font-semibold uppercase tracking-wider", dark ? "text-ivory/50" : "text-muted")}>Rendez-vous</span>
+              <span className={cn("block text-xs font-semibold uppercase tracking-wider", dark ? "text-ivory/70" : "text-muted")}>Rendez-vous</span>
               <span className={cn("mt-0.5 block underline-offset-4 hover:underline", dark ? "text-ivory" : "text-navy")}>Demander un rendez-vous</span>
             </span>
           </Link>

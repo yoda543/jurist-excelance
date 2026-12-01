@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { BIG_ITI_URL, bigItiDomains, bigItiSummary } from "@/content/big-iti";
+import { requestHref } from "@/content/services";
 import { buttonClasses } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Reveal } from "./reveal";
@@ -32,7 +33,7 @@ export function BigItiDomains({ withRequestLinks = true }: { withRequestLinks?: 
             ))}
           </ul>
           {withRequestLinks && (
-            <Link href={`/contact?type=devis&service=solutions-informatiques-digitales&domaine=${d.key}#formulaire`} className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-gold-700">
+            <Link href={requestHref("devis", "solutions-informatiques-digitales", d.key)} className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-gold-700">
               Demander un devis <ArrowUpRight className="size-3.5" aria-hidden />
             </Link>
           )}
@@ -70,7 +71,7 @@ export function BigItiExpertise({ id = "big-iti" }: { id?: string }) {
           {bigItiDomains.map((d, i) => (
             <Reveal as="li" key={d.key} delay={(i % 5) * 50}>
               <Link
-                href={`/contact?type=devis&service=solutions-informatiques-digitales&domaine=${d.key}#formulaire`}
+                href={requestHref("devis", "solutions-informatiques-digitales", d.key)}
                 className="group flex h-full flex-col items-center gap-3 rounded-lg border border-ivory/10 bg-navy-800 px-4 py-6 text-center transition-colors hover:border-gold/60 hover:bg-navy-700"
               >
                 <span className="grid size-12 place-items-center rounded-md border border-gold/30 text-gold transition-colors group-hover:bg-gold group-hover:text-navy">
@@ -84,7 +85,7 @@ export function BigItiExpertise({ id = "big-iti" }: { id?: string }) {
         </ul>
         <div className="mt-12 flex flex-col items-center gap-4">
           <BigItiButton />
-          <p className="max-w-2xl text-center text-xs leading-relaxed text-ivory/50">
+          <p className="max-w-2xl text-center text-xs leading-relaxed text-ivory/70">
             BIG ITI est l&apos;entité technologique du groupe LBF DISTRIBUTION ; elle réalise ses propres prestations et en assume la responsabilité.
           </p>
         </div>

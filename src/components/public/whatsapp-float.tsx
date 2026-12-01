@@ -6,6 +6,7 @@ export function WhatsAppFloat() {
   const href = whatsappUrl();
   if (!href) return null;
   return (
+    <aside aria-label="Contact rapide">
     <a
       href={href}
       target="_blank"
@@ -15,5 +16,6 @@ export function WhatsAppFloat() {
     >
       <WhatsAppIcon className="size-7" />
     </a>
+    </aside>
   );
 }

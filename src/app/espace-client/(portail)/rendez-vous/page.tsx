@@ -25,7 +25,7 @@ export default async function ClientAppointmentsPage() {
     <>
       <PageHeader title="Rendez-vous" description="Consultez vos rendez-vous et proposez un nouveau créneau." />
       <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_380px]">
-        <Card>
+        <Card className="min-w-0">
           <CardHeader><CardTitle>Mes rendez-vous</CardTitle></CardHeader>
           {error ? <QueryError what="vos rendez-vous" /> : (
             <DataTable

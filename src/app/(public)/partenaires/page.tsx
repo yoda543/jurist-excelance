@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { ExternalLink, Handshake } from "lucide-react";
 import { ComplianceNotice } from "@/components/public/compliance-notice";
@@ -8,7 +9,11 @@ import { partnerProfessions } from "@/content/company";
 import { getPublishedPartners } from "@/lib/data/public-content";
 import { publicAssetUrl } from "@/lib/supabase/public";
 
-export const metadata: Metadata = { title: "Partenaires", description: "Le réseau de professionnels habilités partenaires de JURIS-EXCELLENCE." };
+export const metadata: Metadata = pageMetadata({
+  title: "Partenaires professionnels à Abidjan",
+  description: "Le réseau de professionnels habilités partenaires de JURIS-EXCELLENCE : avocats, notaires, experts-comptables et spécialistes, à Abidjan.",
+  path: "/partenaires",
+});
 export const revalidate = 300;
 
 export default async function PartnersPage() {

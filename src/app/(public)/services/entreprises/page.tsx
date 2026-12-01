@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
@@ -10,10 +11,11 @@ import { Visual } from "@/components/public/visual";
 import { businessSegments } from "@/content/segments";
 import { getService, servicesFor } from "@/content/services";
 
-export const metadata: Metadata = {
-  title: "Solutions pour les entreprises",
-  description: "Accompagnement administratif et organisationnel des PME, entrepreneurs, sociétés, commerçants et organisations à Abidjan.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Assistance administrative pour entreprises à Abidjan",
+  description: "PME, entrepreneurs, sociétés, commerçants, organisations : assistance administrative, prêt bancaire, RH, coaching et solutions digitales en Côte d'Ivoire.",
+  path: "/services/entreprises",
+});
 
 export default function BusinessPage() {
   return (

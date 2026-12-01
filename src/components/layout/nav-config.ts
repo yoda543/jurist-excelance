@@ -1,6 +1,6 @@
 import {
   BarChart3, Building2, CalendarDays, CreditCard, Wallet, FileSignature, FileText, FolderKanban,
-  Bell, Handshake, LayoutDashboard, Receipt, Send, Settings, UserCircle, UserPlus, Users, UsersRound,
+  Bell, Boxes, Handshake, LayoutDashboard, Receipt, Send, Settings, UserCircle, UserPlus, Users, UsersRound,
   type LucideIcon,
 } from "lucide-react";
 import type { AppRole } from "@/types/database";
@@ -50,8 +50,9 @@ export const adminNav: NavSection[] = [
     title: "Cabinet",
     items: [
       { href: "/administration/employes", label: "Employés", icon: UsersRound, roles: ADMINS },
+      { href: "/administration/services", label: "Services", icon: Boxes },
       { href: "/administration/partenaires", label: "Partenaires", icon: Handshake },
-      { href: "/administration/rapports", label: "Rapports", icon: BarChart3, roles: ADMINS },
+      { href: "/administration/rapports", label: "Statistiques", icon: BarChart3, roles: ADMINS },
       { href: "/administration/parametres", label: "Paramètres", icon: Settings, roles: ADMINS },
     ],
   },

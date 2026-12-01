@@ -13,7 +13,7 @@ function EntityMark({ k, dark = true }: { k: string; dark?: boolean }) {
   }
   if (k === "juris") return <Logo tone={dark ? "light" : "dark"} compact mark="je" href="/" />;
   return (
-    <span className="grid size-12 place-items-center rounded-md border border-gold/40 bg-navy font-sans text-[0.7rem] font-bold tracking-[0.18em] text-gold">BIG<br />ITI</span>
+    <span className="grid size-12 place-items-center rounded-md border border-gold/40 bg-navy font-sans text-xs font-bold tracking-[0.18em] text-gold">BIG<br />ITI</span>
   );
 }
 
@@ -43,7 +43,7 @@ export function GroupEntities({ tone = "navy" }: { tone?: "navy" | "white" }) {
           <Reveal as="li" key={e.key} delay={i * 90} className={cn("flex flex-col rounded-lg border p-8", dark ? "border-ivory/10 bg-navy-800" : "border-navy/10 bg-white")}>
             <div className="flex items-center justify-between gap-4">
               <EntityMark k={e.key} dark={dark} />
-              <span className={cn("rounded-full px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-wider", dark ? "bg-gold/15 text-gold" : "bg-gold-100 text-gold-800")}>{e.role}</span>
+              <span className={cn("rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider", dark ? "bg-gold/15 text-gold" : "bg-gold-100 text-gold-800")}>{e.role}</span>
             </div>
             <h3 className={cn("mt-6 text-3xl", dark && "!text-ivory")}>{e.name}</h3>
             <p className={cn("mt-3 leading-relaxed", dark ? "text-ivory/70" : "text-muted")}>{e.description}</p>

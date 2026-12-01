@@ -39,7 +39,7 @@ export function DashboardShell({ zone, role, userName, roleLabel, topbar, childr
       <nav aria-label={zone === "admin" ? "Navigation administration" : "Navigation espace client"} className="flex-1 overflow-y-auto px-3 py-6">
         {sections.map((section, i) => (
           <div key={section.title ?? i} className="mb-6">
-            {section.title && <p className="mb-2 px-3 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-ivory/40">{section.title}</p>}
+            {section.title && <p className="mb-2 px-3 text-xs font-semibold uppercase tracking-[0.2em] text-ivory/60">{section.title}</p>}
             <ul className="space-y-0.5">
               {section.items.map((item) => {
                 const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -53,7 +53,7 @@ export function DashboardShell({ zone, role, userName, roleLabel, topbar, childr
                         active ? "bg-ivory/[0.08] font-medium text-ivory shadow-[inset_2px_0_0_var(--color-gold)]" : "text-ivory/65 hover:bg-ivory/5 hover:text-ivory",
                       )}
                     >
-                      <item.icon className={cn("size-[18px]", active ? "text-gold" : "text-ivory/45")} aria-hidden />
+                      <item.icon className={cn("size-[18px]", active ? "text-gold" : "text-ivory/70")} aria-hidden />
                       {item.label}
                     </Link>
                   </li>

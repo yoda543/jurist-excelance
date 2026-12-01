@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Check, Globe2 } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { ComplianceNotice } from "@/components/public/compliance-notice";
@@ -9,10 +10,11 @@ import { Visual } from "@/components/public/visual";
 import { individualNeeds } from "@/content/segments";
 import { servicesFor } from "@/content/services";
 
-export const metadata: Metadata = {
-  title: "Assistance aux particuliers",
-  description: "Assistance administrative pour les particuliers à Abidjan et pour la diaspora : dossiers, démarches, prêt bancaire et mise en relation.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Assistance administrative pour particuliers à Abidjan",
+  description: "Dossiers administratifs, prêt bancaire, mise en relation avec des professionnels : assistance aux particuliers à Abidjan et pour la diaspora ivoirienne.",
+  path: "/services/particuliers",
+});
 
 export default function IndividualsPage() {
   return (

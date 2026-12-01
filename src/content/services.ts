@@ -349,3 +349,13 @@ export const LEGACY_SERVICE_REDIRECTS: Record<string, string> = {
   "dossiers-financement": "dossiers-pret-bancaire",
   "negociation-reglement-amiable": "assistance-administrative",
 };
+
+/** Lien vers le formulaire adapté (devis → page dédiée, sinon page Contact). */
+export function requestHref(type: "devis" | "accompagnement" | "rendez-vous", service?: string, domaine?: string) {
+  const q = new URLSearchParams();
+  if (service) q.set("service", service);
+  if (domaine) q.set("domaine", domaine);
+  if (type === "devis") return `/demande-de-devis${q.size ? `?${q}` : ""}`;
+  q.set("type", type);
+  return `/contact?${q}#formulaire`;
+}

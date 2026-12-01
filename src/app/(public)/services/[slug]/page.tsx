@@ -10,7 +10,10 @@ import { Reveal } from "@/components/public/reveal";
 import { CtaBand, PageHero, Section } from "@/components/public/sections";
 import { ServiceCard } from "@/components/public/service-card";
 import { ServiceIllustration } from "@/components/public/service-illustration";
-import { getService, services } from "@/content/services";
+import { getService, requestHref, services } from "@/content/services";
+import { JsonLd } from "@/components/seo/json-ld";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/structured-data";
 
 export const dynamicParams = false;
 
@@ -21,7 +24,9 @@ export function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/services/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const s = getService(slug);
-  return s ? { title: s.title, description: s.summary } : {};
+  return s
+    ? pageMetadata({ title: `${s.shortTitle} à Abidjan`, description: `${s.summary} Sur devis, à Abidjan et en Côte d'Ivoire.`, path: `/services/${s.slug}` })
+    : {};
 }
 
 export default async function ServiceDetailPage(props: PageProps<"/services/[slug]">) {
@@ -30,19 +35,21 @@ export default async function ServiceDetailPage(props: PageProps<"/services/[slu
   if (!service) notFound();
 
   const isBigIti = service.entity === "big_iti";
-  const requestHref = `/contact?type=${service.cta.type}&service=${service.slug}#formulaire`;
+  const ctaHref = requestHref(service.cta.type, service.slug);
   const others = services.filter((s) => s.slug !== service.slug).slice(0, 4);
   const audienceLabel = service.audiences.length === 2 ? "Entreprises & particuliers" : service.audiences[0] === "entreprises" ? "Entreprises" : "Particuliers";
   const eyebrow = `${service.kind === "formule" ? "Formule" : "Domaine"} ${service.number} · ${isBigIti ? "BIG ITI · groupe LBF DISTRIBUTION" : audienceLabel}`;
 
   return (
     <>
+      <JsonLd data={serviceJsonLd(service)} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Accueil", path: "/" }, { name: "Services", path: "/services" }, { name: service.shortTitle, path: `/services/${service.slug}` }])} />
       <PageHero eyebrow={eyebrow} title={service.title} intro={service.intro} crumbs={[{ href: "/services", label: "Services" }, { href: `/services/${service.slug}`, label: service.shortTitle }]}>
-        <ButtonLink href={requestHref} variant="gold" size="lg" className="uppercase tracking-wide">{service.cta.label} <ArrowRight className="size-4" aria-hidden /></ButtonLink>
+        <ButtonLink href={ctaHref} variant="gold" size="lg" className="h-auto min-h-12 whitespace-normal py-3 text-center uppercase tracking-wide">{service.cta.label} <ArrowRight className="size-4" aria-hidden /></ButtonLink>
         {isBigIti ? (
           <BigItiButton variant="outline" className="!border-ivory/30 !text-ivory hover:!border-gold hover:!text-gold" />
         ) : (
-          <ButtonLink href={`/contact?type=rendez-vous&service=${service.slug}#formulaire`} variant="light" size="lg">
+          <ButtonLink href={requestHref("rendez-vous", service.slug)} variant="light" size="lg">
             <CalendarDays className="size-4" aria-hidden /> Prendre rendez-vous
           </ButtonLink>
         )}
@@ -50,7 +57,7 @@ export default async function ServiceDetailPage(props: PageProps<"/services/[slu
 
       <Section tone="white">
         <div className="grid gap-12 lg:grid-cols-12">
-          <div className="space-y-14 lg:col-span-8">
+          <div className="min-w-0 space-y-14 lg:col-span-8">
             <Reveal>
               <ServiceIllustration category={service.category} alt={service.title} className="aspect-[16/7] w-full rounded-lg" />
             </Reveal>
@@ -122,14 +129,14 @@ export default async function ServiceDetailPage(props: PageProps<"/services/[slu
             )}
           </div>
 
-          <aside className="lg:col-span-4">
+          <aside className="min-w-0 lg:col-span-4">
             <div className="sticky top-28 space-y-6">
               <div className="rounded-lg bg-navy p-8 text-ivory">
                 <p className="font-display text-2xl !text-ivory">{service.kind === "formule" ? "Intéressé(e) par cette formule ?" : "Besoin de cette prestation ?"}</p>
                 <p className="mt-3 text-sm leading-relaxed text-ivory/70">
                   {isBigIti ? "Décrivez votre projet : il sera transmis à l'équipe BIG ITI, qui vous adressera une proposition." : "Décrivez votre situation : nous vous recontactons et vous adressons une proposition détaillée."}
                 </p>
-                <ButtonLink href={requestHref} variant="gold" className="mt-6 w-full uppercase tracking-wide">{service.cta.label}</ButtonLink>
+                <ButtonLink href={ctaHref} variant="gold" className="mt-6 w-full h-auto min-h-12 whitespace-normal py-3 text-center uppercase tracking-wide">{service.cta.label}</ButtonLink>
               </div>
               <div className="rounded-lg border border-navy/10 bg-white p-6">
                 <p className="mb-5 text-sm font-semibold text-navy">Nous joindre directement</p>

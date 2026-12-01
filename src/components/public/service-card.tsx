@@ -14,10 +14,10 @@ export function ServiceCard({ service, compact = false }: { service: Service; co
         <ServiceIllustration category={service.category} alt={service.title} className="aspect-[16/10] w-full" />
         <span className="absolute left-4 top-4 rounded-full bg-navy/80 px-2.5 py-1 font-display text-xs text-gold backdrop-blur">{service.number}</span>
         {service.entity === "big_iti" && (
-          <span className="absolute right-4 top-4 rounded-full bg-gold px-2.5 py-1 text-[0.65rem] font-bold tracking-widest text-navy">BIG ITI</span>
+          <span className="absolute right-4 top-4 rounded-full bg-gold px-2.5 py-1 text-xs font-bold tracking-widest text-navy">BIG ITI</span>
         )}
         {service.kind === "formule" && (
-          <span className="absolute right-4 top-4 rounded-full border border-gold/60 bg-navy/80 px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-wider text-gold">Formule</span>
+          <span className="absolute right-4 top-4 rounded-full border border-gold/60 bg-navy/80 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-gold">Formule</span>
         )}
         <span className="absolute -bottom-6 left-6 grid size-12 place-items-center rounded-md border-2 border-white bg-navy text-gold shadow-md">
           <service.icon className="size-5" aria-hidden />

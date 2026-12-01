@@ -15,7 +15,7 @@ export function Logo({
 }: { tone?: "dark" | "light"; href?: string; compact?: boolean; mark?: "lbf" | "je" }) {
   const text = tone === "light" ? "text-ivory" : "text-navy";
   return (
-    <Link href={href} className="group inline-flex shrink-0 items-center gap-3 whitespace-nowrap" aria-label="Juris-Excellence, groupe LBF — accueil">
+    <Link href={href} className="group inline-flex shrink-0 items-center gap-3 whitespace-nowrap" {...(compact ? { "aria-label": "Juris-Excellence — accueil" } : {})}>
       {mark === "lbf" ? (
         <Image
           src="/images/brand/logo-lbf-emblem.png"
@@ -34,7 +34,7 @@ export function Logo({
       {!compact && (
         <span className="flex flex-col leading-none">
           <span className={cn("font-display text-[1.35rem] font-semibold tracking-wide", text)}>Juris-Excellence</span>
-          <span className={cn("mt-1 text-[0.6rem] font-medium uppercase tracking-[0.2em]", tone === "light" ? "text-gold" : "text-gold-700")}>
+          <span className={cn("mt-1 text-xs font-medium uppercase tracking-[0.12em]", tone === "light" ? "text-gold" : "text-gold-700")}>
             Groupe LBF Distribution
           </span>
         </span>

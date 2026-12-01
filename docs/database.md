@@ -1,6 +1,6 @@
 # Base de données JURIS-EXCELLENCE
 
-Supabase PostgreSQL · 10 migrations · 22 tables · 2 vues · 86 politiques RLS · 54 déclencheurs.
+Supabase PostgreSQL · 11 migrations · 22 tables · 2 vues · 86 politiques RLS · 54 déclencheurs.
 Toutes les montants sont en **FCFA (XOF)**, sans centimes.
 
 - [1. Mise en place sur Supabase](#1-mise-en-place-sur-supabase)
@@ -86,6 +86,7 @@ select cron.schedule('factures-en-retard', '0 6 * * *', $$select public.mark_ove
 | `20261203000100_request_type_devis.sql` | Type de demande « devis » |
 | `20261203000200_catalogue_entites.sql` | Prospects : entité (JURIS-EXCELLENCE / BIG ITI), catégorie du catalogue, sous-catégorie BIG ITI ; nouveaux types de prestation des dossiers |
 | `20261204000100_espace_client.sql` | Espace client : demandes rattachées au compte (`leads.client_id`, vue `client_requests`), fonctions `respond_to_quotation` et `cancel_my_appointment`, notification de l'équipe lors d'un dépôt de document |
+| `20261205000100_audit_securite.sql` | Durcissement issu de l'audit : protection anti-abus des demandes (`leads_abuse_guard`), droits de l'anonyme réduits au strict nécessaire, politiques distinctes anonyme / connecté, `search_path` verrouillé |
 
 Les migrations sont **incrémentales** : une base déjà initialisée avec les migrations précédentes est mise à niveau sans perte de données (scénario testé).
 
@@ -259,7 +260,7 @@ L'historique financier est consultable via la vue `finance_operations`.
 
 ## 9. Tests
 
-`supabase/tests/rls_tests.sql` contient **61 vérifications** et `supabase/tests/espace_client_tests.sql` **18 vérifications** supplémentaires (à lancer ensuite, sur la même base de test : réponse aux devis, annulation de rendez-vous, demandes, dépôt de documents, isolation entre clients). Toutes réussissent sur PostgreSQL 16 : isolation entre clients et entre juristes, confidentialité des documents, Storage, finances, comptes suspendus, élévation de privilèges, prospects anonymes, audit, `promote_to_staff`.
+`supabase/tests/rls_tests.sql` contient **61 vérifications** et `supabase/tests/espace_client_tests.sql` **18 vérifications**, `supabase/tests/audit_tests.sql` **23 vérifications** (anti-abus, droits de l'anonyme) et `supabase/tests/security_audit.sql` (audit de sécurité en 13 rubriques, lecture seule). Le script `supabase/tests/run-all.sh` lance l'ensemble sur une base de test (à lancer ensuite, sur la même base de test : réponse aux devis, annulation de rendez-vous, demandes, dépôt de documents, isolation entre clients). Toutes réussissent sur PostgreSQL 16 : isolation entre clients et entre juristes, confidentialité des documents, Storage, finances, comptes suspendus, élévation de privilèges, prospects anonymes, audit, `promote_to_staff`.
 
 ⚠ À exécuter **uniquement sur une base locale ou de test** : le script crée des données fictives.
 ```bash

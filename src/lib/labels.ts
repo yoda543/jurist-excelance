@@ -150,3 +150,15 @@ export const REQUEST_STATUS: LabelMap = {
   converti: { label: "Prise en charge", tone: "success" },
   perdu: { label: "Clôturée", tone: "neutral" },
 };
+
+export const ENTITY: Record<string, string> = {
+  juris_excellence: "JURIS-EXCELLENCE",
+  big_iti: "BIG ITI",
+};
+
+export const REQUEST_TYPE: Record<string, string> = {
+  information: "Information",
+  devis: "Devis",
+  accompagnement: "Accompagnement",
+  rendez_vous: "Rendez-vous",
+};

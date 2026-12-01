@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -24,7 +25,9 @@ async function getArticle(slug: string) {
 export async function generateMetadata(props: PageProps<"/actualites/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const article = await getArticle(slug);
-  return article ? { title: article.title, description: article.excerpt ?? undefined } : { title: "Article introuvable" };
+  return article
+    ? pageMetadata({ title: article.title, description: (article.excerpt ?? `${article.title} — actualité JURIS-EXCELLENCE, Abidjan.`).slice(0, 160), path: `/actualites/${slug}` })
+    : { title: "Article introuvable", robots: { index: false } };
 }
 
 export default async function ArticlePage(props: PageProps<"/actualites/[slug]">) {

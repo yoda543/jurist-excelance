@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Compass, Target } from "lucide-react";
 import { ComplianceNotice } from "@/components/public/compliance-notice";
 import { Reveal } from "@/components/public/reveal";
@@ -7,10 +8,11 @@ import { Visual } from "@/components/public/visual";
 import { GroupEntities } from "@/components/public/group-entities";
 import { about, approach, organisation, values } from "@/content/company";
 
-export const metadata: Metadata = {
-  title: "À propos",
-  description: "Histoire, mission, vision, valeurs et organisation de JURIS-EXCELLENCE CONSEIL & ASSISTANCE à Abidjan.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "À propos — conseil et assistance à Abidjan",
+  description: "Histoire, mission, vision et valeurs de JURIS-EXCELLENCE CONSEIL & ASSISTANCE, entité du groupe LBF DISTRIBUTION à Abidjan, Côte d'Ivoire.",
+  path: "/a-propos",
+});
 
 const anchors = [
   { id: "histoire", label: "Notre histoire" },

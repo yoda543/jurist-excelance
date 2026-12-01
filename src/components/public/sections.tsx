@@ -16,7 +16,7 @@ export function PageHero({ eyebrow, title, intro, crumbs, children }: { eyebrow:
       <div className="container-page relative py-16 sm:py-24">
         {crumbs && (
           <nav aria-label="Fil d'Ariane" className="mb-8">
-            <ol className="flex flex-wrap items-center gap-1.5 text-xs text-ivory/55">
+            <ol className="flex flex-wrap items-center gap-1.5 text-xs text-ivory/70">
               <li><Link href="/" className="hover:text-gold">Accueil</Link></li>
               {crumbs.map((c) => (
                 <li key={c.href} className="flex items-center gap-1.5">
@@ -65,10 +65,10 @@ export function CtaBand({ title = "Confiez-nous vos démarches.", text = "Chaque
           <p className="mt-3 max-w-xl text-ivory/70">{text}</p>
         </div>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <ButtonLink href="/contact?type=accompagnement" variant="gold" size="lg">
+          <ButtonLink href="/contact?type=accompagnement#formulaire" variant="gold" size="lg">
             Demander un accompagnement <ArrowRight className="size-4" aria-hidden />
           </ButtonLink>
-          <ButtonLink href="/contact?type=rendez-vous" variant="light" size="lg">Prendre rendez-vous</ButtonLink>
+          <ButtonLink href="/demande-de-devis" variant="light" size="lg">Demander un devis</ButtonLink>
         </div>
       </div>
     </section>

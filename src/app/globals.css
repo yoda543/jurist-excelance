@@ -44,8 +44,8 @@
   --color-info: #1f4e79;
   --color-info-bg: #e7eff7;
 
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Cormorant Garamond", ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", ui-serif, Georgia, "Times New Roman", serif;
 
   --radius-sm: 4px;
   --radius-md: 6px;
@@ -67,6 +67,8 @@
     font-weight: 600;
     letter-spacing: -0.01em;
     color: var(--color-navy);
+    /* Chiffres alignés (la police affiche sinon des chiffres elzéviriens peu lisibles pour les montants) */
+    font-variant-numeric: lining-nums;
   }
   ::selection {
     background: var(--color-gold-200);
