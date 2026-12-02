@@ -14,7 +14,7 @@ export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl;
   const tokenHash = searchParams.get("token_hash");
   const type = searchParams.get("type") as EmailOtpType | null;
-  const fallback = type === "recovery" ? "/espace-client/nouveau-mot-de-passe" : "/espace-client/dashboard";
+  const fallback = type === "recovery" || type === "invite" ? "/espace-client/nouveau-mot-de-passe" : "/espace-client/dashboard";
   const next = safeRedirectPath(searchParams.get("next"), fallback);
 
   if (tokenHash && type && OTP_TYPES.includes(type)) {

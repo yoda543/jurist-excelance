@@ -1,6 +1,6 @@
 # Base de données JURIS-EXCELLENCE
 
-Supabase PostgreSQL · 12 migrations · 22 tables · 2 vues · 86 politiques RLS · 54 déclencheurs.
+Supabase PostgreSQL · 13 migrations · 22 tables + 1 journal · 3 vues · 86 politiques RLS · 54 déclencheurs.
 Tous les montants sont en **FCFA (XOF)**, sans centimes.
 
 > Mise en production : suivre le guide pas à pas [supabase-setup.md](supabase-setup.md).
@@ -91,6 +91,8 @@ select cron.schedule('factures-en-retard', '0 6 * * *', $$select public.mark_ove
 | `20261203000200_catalogue_entites.sql` | Prospects : entité (JURIS-EXCELLENCE / BIG ITI), catégorie du catalogue, sous-catégorie BIG ITI ; nouveaux types de prestation des dossiers |
 | `20261204000100_espace_client.sql` | Espace client : demandes rattachées au compte (`leads.client_id`, vue `client_requests`), fonctions `respond_to_quotation` et `cancel_my_appointment`, notification de l'équipe lors d'un dépôt de document |
 | `20261205000100_audit_securite.sql` | Durcissement issu de l'audit : protection anti-abus des demandes (`leads_abuse_guard`), droits de l'anonyme réduits au strict nécessaire, politiques distinctes anonyme / connecté, `search_path` verrouillé |
+| `20261206000100_droits_explicites.sql` | Droits (GRANT) explicites pour authenticated / anon / service_role : indispensable depuis que Supabase n'accorde plus de droits automatiques |
+| `20261207000100_attribution_suivi.sql` | Attribution réservée aux administrateurs (garde en base), historique des attributions, vue `staff_workload` (charge par employé) |
 
 Les migrations sont **incrémentales** : une base déjà initialisée avec les migrations précédentes est mise à niveau sans perte de données (scénario testé).
 

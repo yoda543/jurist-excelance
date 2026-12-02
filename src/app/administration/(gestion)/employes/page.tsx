@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { UsersRound } from "lucide-react";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { QueryError } from "@/components/dashboard/query-error";
-import { NextStepNote } from "@/components/dashboard/next-step-note";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { DataTable } from "@/components/ui/data-table";
 import { EmptyState } from "@/components/ui/feedback";
+import { InviteEmployeeForm } from "@/components/admin/invite-employee-form";
 import { requireRole } from "@/lib/auth/session";
+import { isServiceRoleConfigured } from "@/lib/supabase/admin";
 import { ADMIN_ROLES, ROLE_LABELS, STAFF_ROLES } from "@/lib/auth/roles";
 import { createClient } from "@/lib/supabase/server";
 import { formatDate } from "@/lib/utils";
@@ -17,7 +18,7 @@ import { USER_STATUS } from "@/lib/labels";
 export const metadata: Metadata = { title: "Employés" };
 
 export default async function EmployeesPage() {
-  await requireRole(ADMIN_ROLES, "/administration/connexion");
+  const me = await requireRole(ADMIN_ROLES, "/administration/connexion");
   const supabase = await createClient();
   const [{ data: staff, error }, { data: hr }] = await Promise.all([
     supabase.from("profiles").select("id, first_name, last_name, email, phone, role, status, created_at").in("role", [...STAFF_ROLES]).order("last_name"),
@@ -44,7 +45,11 @@ export default async function EmployeesPage() {
           />
         )}
       </Card>
-      <NextStepNote>Invitation de collaborateurs, changement de rôle et désactivation depuis l&apos;interface : étape « Gestion de l&apos;équipe ». En attendant, voir la procédure du README.</NextStepNote>
+      <Card className="mt-8 p-6">
+        <h2 className="font-display text-xl text-navy">Inviter un collaborateur</h2>
+        <p className="mb-5 mt-1 text-sm text-muted">Le collaborateur reçoit un e-mail pour activer son compte et choisir son mot de passe.</p>
+        <InviteEmployeeForm canCreateSuperAdmin={me.role === "super_admin"} enabled={isServiceRoleConfigured()} />
+      </Card>
     </>
   );
 }

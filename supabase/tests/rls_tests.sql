@@ -57,7 +57,8 @@ select t('J1 ne voit pas C2 donc ne peut pas lister son id', (select count(*) fr
 insert into cases (client_id, title, assigned_to) select id, 'Second dossier', auth.uid() from clients where email='c1@x.ci';
 select t('J1 peut ouvrir un dossier pour son client', (select count(*) from cases) = 2);
 insert into case_members (case_id, profile_id, added_by) values ('10000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-0000000000c1', auth.uid());
-insert into case_tasks (case_id, title, assigned_to, created_by) values ('10000000-0000-0000-0000-000000000001','Préparer les statuts','00000000-0000-0000-0000-0000000000c1', auth.uid());
+insert into case_tasks (case_id, title, assigned_to, created_by) values ('10000000-0000-0000-0000-000000000001','Préparer les statuts', null, auth.uid());
+reset role; reset request.jwt.claim.sub; update case_tasks set assigned_to='00000000-0000-0000-0000-0000000000c1' where title='Préparer les statuts'; set role authenticated; set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000b1';
 select expect_error('J1 ne peut pas changer son propre rôle', $$update profiles set role='admin' where id=auth.uid()$$);
 select expect_error('J1 ne peut pas créer de facture', $$insert into invoices (client_id) select id from clients limit 1$$);
 insert into expenses (category, description, amount, case_id, recorded_by) values ('deplacements','Taxi greffe', 5000, '10000000-0000-0000-0000-000000000001', auth.uid());

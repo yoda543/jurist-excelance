@@ -14,7 +14,7 @@ DB="${TEST_DB_URL:-}"
 case "$DB" in *supabase.co*|*supabase.com*) echo "Refusé : cette URL ressemble à une base Supabase hébergée."; exit 2;; esac
 cd "$(dirname "$0")"
 fail=0
-for f in rls_tests.sql espace_client_tests.sql audit_tests.sql; do
+for f in rls_tests.sql espace_client_tests.sql audit_tests.sql assignment_tests.sql; do
   out=$(psql "$DB" -v ON_ERROR_STOP=0 -f "$f" 2>&1)
   pass=$(grep -c '^PASS' <<<"$out"); ko=$(grep -c '^FAIL' <<<"$out")
   printf '%-26s %3d PASS  %d FAIL\n' "$f" "$pass" "$ko"

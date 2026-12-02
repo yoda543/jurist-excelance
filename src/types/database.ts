@@ -289,6 +289,34 @@ export type Expense = {
 /** Vue : dossiers du client connecté, sans données internes */
 export type ClientCase = Pick<Case, "id" | "reference" | "title" | "description" | "service_type" | "status" | "priority" | "opened_at" | "due_date" | "closed_at" | "updated_at">;
 
+/** Journal des attributions de dossiers et de tâches (lecture seule, écrit par trigger) */
+export type AssignmentHistory = {
+  id: number;
+  entity: "dossier" | "tache";
+  entity_id: Uuid;
+  case_id: Uuid | null;
+  from_user: Uuid | null;
+  to_user: Uuid | null;
+  changed_by: Uuid | null;
+  created_at: Ts;
+};
+
+/** Vue : charge de travail par employé (direction et comptabilité uniquement) */
+export type StaffWorkload = {
+  profile_id: Uuid;
+  first_name: string;
+  last_name: string;
+  email: string;
+  role: AppRole;
+  job_title: string | null;
+  department: string | null;
+  open_cases: number;
+  late_cases: number;
+  open_tasks: number;
+  late_tasks: number;
+  done_tasks: number;
+};
+
 /** Vue : demandes envoyées par le client connecté (sans données internes) */
 export type ClientRequest = Pick<Lead, "id" | "request_type" | "entity" | "service_category" | "big_iti_subcategory" | "service_interest" | "message" | "preferred_date" | "preferred_mode" | "status" | "created_at">;
 
@@ -419,6 +447,8 @@ export type Database = {
       client_cases: { Row: ClientCase; Relationships: [] };
       finance_operations: { Row: FinanceOperation; Relationships: [] };
       client_requests: { Row: ClientRequest; Relationships: [] };
+      staff_workload: { Row: StaffWorkload; Relationships: [] };
+      assignment_history: { Row: AssignmentHistory; Relationships: [] };
     };
     Functions: {
       current_app_role: { Args: Record<string, never>; Returns: AppRole | null };
@@ -431,6 +461,7 @@ export type Database = {
       is_case_manager: { Args: { p_case: string }; Returns: boolean };
       can_access_client: { Args: { p_client: string }; Returns: boolean };
       respond_to_quotation: { Args: { p_quotation: string; p_accept: boolean }; Returns: QuotationStatus };
+      promote_to_staff: { Args: { p_email: string; p_role: AppRole; p_job_title: string; p_department?: string | null }; Returns: string };
       cancel_my_appointment: { Args: { p_appointment: string; p_reason?: string | null }; Returns: undefined };
     };
     Enums: {

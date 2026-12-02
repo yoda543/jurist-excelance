@@ -9,7 +9,7 @@ Ce projet est **indépendant** : ne rien lier ni exécuter sur d'autres projets 
 ## 0. Points d'attention constatés à l'audit
 1. **Droits explicites (migration 012)** : Supabase retire l'octroi automatique de droits sur les nouvelles
    tables. Sans la migration `20261206000100_droits_explicites.sql`, tout renvoie « permission denied ».
-   Elle est incluse : les 12 migrations s'appliquent dans l'ordre des noms de fichiers.
+   Elle est incluse : les 13 migrations s'appliquent dans l'ordre des noms de fichiers.
 2. **Un fichier = une transaction** : les migrations 005 et 008 ajoutent des valeurs d'enum ; ne pas les coller
    toutes ensemble dans l'éditeur SQL. Utiliser la CLI (`db push`) qui applique fichier par fichier.
 3. **E-mails** : le SMTP par défaut de Supabase n'envoie qu'aux membres de votre organisation et est très limité.
@@ -50,7 +50,7 @@ npx supabase db push --dry-run
 ```bash
 npx supabase db push
 ```
-Vérification (lecture seule) : `Table Editor` doit montrer 22 tables ; `Database > Migrations` 12 entrées ;
+Vérification (lecture seule) : `Table Editor` doit montrer 22 tables ; `Database > Migrations` 13 entrées ;
 `Storage` : buckets `documents`, `receipts` (privés) et `public-assets` (public).
 
 Alternative sans CLI : éditeur SQL, **un fichier à la fois**, dans l'ordre, chacun dans sa propre exécution.
@@ -76,6 +76,13 @@ select public.promote_to_staff('direction@votre-domaine.ci', 'super_admin', 'Dir
 ```
 3. Connexion sur `/administration/connexion` puis contrôle de l'accès à `/administration`.
 Les autres employés : mêmes étapes avec les rôles voulus (`admin`, `juriste`, `assistant`, `comptable` : voir `docs/database.md`).
+
+## 7 bis. Inviter les employés depuis le site — ⛔
+Une fois le SMTP configuré (§6) et le modèle « Invite user » collé (§5), l'administration peut inviter un collaborateur
+depuis **Administration > Employés** (nom, e-mail, rôle, fonction). Cela exige la clé secrète serveur
+`SUPABASE_SECRET_KEY` dans `.env.local` et chez l'hébergeur (jamais dans GitHub).
+Seuls les administrateurs attribuent les dossiers (**Dossiers** ou **Suivi de l'équipe**) ; la direction et la
+comptabilité consultent la charge de chacun, la vue par poste et l'historique des attributions.
 
 ## 8. Tâche planifiée (factures en retard) — ⛔ facultatif
 `Database > Extensions` : activer `pg_cron`, puis :
